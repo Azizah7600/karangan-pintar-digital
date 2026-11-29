@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karangan Pintar Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: guru yang tenang, jelas dan memberi semangat
+   IDEA: buku latihan karangan bergaris (kertas kajang) dengan margin merah
+   PICTURE: editor bergaris + meter patah perkataan mengikut tahap
+   COLOUR/TYPE: putih, dakwat biru, margin merah, penyerlah kuning; Lexend + Kalam
+   LAYOUT: tab 5 langkah, editor besar di tengah, panel sisi; bertindan di telefon */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaff,#0e0a24);--ink:light-dark(#22164f,#ece8ff);--soft:light-dark(#5e5788,#a9a2d0);--line:light-dark(#e3dcfa,#2c2455);--red:light-dark(#c81e74,#ff6fb3);--hl:light-dark(#ffc83d,#f2b92c);--panel:light-dark(#f3efff,#18123a);--ok:light-dark(#178a55,#5fdba0);--warn:light-dark(#b8501b,#ffab6e);--pri:linear-gradient(135deg,#6c2bd9,#c81e74);--gold:linear-gradient(135deg,#ffe07a,#ffb21e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+/* HERO */
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 520px at 85% 10%,#c81e7499,transparent 60%),radial-gradient(700px 500px at 0% 100%,#2f6bff88,transparent 60%),linear-gradient(135deg,#1a0b4a 0%,#3a1490 45%,#6a1b9a 75%,#a3177a 100%);padding:clamp(26px,4vw,56px) max(4vw,16px) clamp(90px,10vw,130px)}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff22 1px,transparent 1.5px);background-size:26px 26px;mask:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.badge{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:#2a1460;background:var(--gold);border-radius:30px;padding:6px 14px;box-shadow:0 6px 18px -8px #ffb21e}
+.badge svg{width:16px;height:16px}
+h1{font:800 clamp(36px,5.6vw,66px)/1 "Plus Jakarta Sans",Lexend,sans-serif;margin:18px 0 0;letter-spacing:-.025em;text-wrap:balance;text-transform:uppercase}
+h1 .g{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 14px #ffb21e55)}
+.slogan{display:inline-flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:18px 0 0;padding:9px 18px;border-radius:40px;background:#ffffff14;border:1px solid #ffffff30;backdrop-filter:blur(6px);font:700 clamp(13px,1.5vw,16px)/1.2 "Plus Jakarta Sans",sans-serif;letter-spacing:.14em}
+.slogan i{width:6px;height:6px;border-radius:50%;background:#ffc83d}
+.lead{margin:16px 0 0;color:#e6dcff;font-size:17px;max-width:54ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn-gold,.btn-ghost{min-height:50px;padding:12px 22px;border-radius:14px;font-weight:700;font-size:16px;border:0;cursor:pointer;display:inline-flex;gap:10px;align-items:center;transition:transform .2s,box-shadow .2s}
+.btn-gold{background:var(--gold);color:#2a1460;box-shadow:0 10px 24px -10px #ffb21e}
+.btn-ghost{background:#ffffff18;color:#fff;border:1.5px solid #ffffff55}
+.btn-gold:hover,.btn-ghost:hover{transform:translateY(-2px)}
+.btn-gold svg,.btn-ghost svg{width:18px;height:18px}
+.credit{display:flex;gap:14px;align-items:center;margin-top:26px;padding:14px 18px;border-radius:18px;background:#ffffff16;border:1px solid #ffffff2e;backdrop-filter:blur(8px);max-width:500px}
+.credit .av{flex:none;width:52px;height:52px;border-radius:14px;background:var(--gold);color:#2a1460;display:grid;place-items:center}
+.credit .av svg{width:28px;height:28px}
+.credit small{display:block;font-size:12px;letter-spacing:.08em;color:#ffc83d;text-transform:uppercase;font-weight:600}
+.credit b{display:block;font-size:18px;line-height:1.25}.credit span{display:block;font-size:14px;color:#ddd3ff}
+.art{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 40px #12053a88)}
+.art.photo{filter:none;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 5%,#000 90%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 5%,#000 90%,transparent);mask-composite:intersect}
+.float{animation:fl 5s ease-in-out infinite}.float.d2{animation-delay:-2.5s}
+@keyframes fl{50%{transform:translateY(-10px)}}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:70px;display:block}
+.ticker{position:relative;z-index:3;display:flex;align-items:stretch;background:linear-gradient(90deg,#ffb21e,#ffe07a 30%,#ffc83d 60%,#ff8fc4);color:#2a1460;font:700 14px/1 "Plus Jakarta Sans",Lexend,sans-serif;box-shadow:0 4px 14px -6px #c81e7488;overflow:hidden}
+.tk-label{flex:none;display:flex;gap:8px;align-items:center;padding:0 16px;background:#2a1460;color:#ffc83d;letter-spacing:.14em;font-size:12px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%);padding-right:26px}
+.tk-label i{width:9px;height:9px;border-radius:50%;background:#ff4d8d;box-shadow:0 0 0 0 #ff4d8d;animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px #ff4d8d00}100%{box-shadow:0 0 0 0 #ff4d8d00}}
+.tk-view{flex:1;overflow:hidden;mask:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+.tk-track{display:flex;width:max-content;animation:tk 38s linear infinite}
+.ticker:hover .tk-track{animation-play-state:paused}
+.tk-set{display:flex;flex:none}
+.tk-set span{display:inline-flex;align-items:center;gap:10px;padding:12px 26px 12px 0;white-space:nowrap}
+.tk-set svg{width:14px;height:14px;fill:#c81e74;flex:none}
+@keyframes tk{to{transform:translateX(-50%)}}
+@media(max-width:560px){.ticker{font-size:13px}.tk-label{padding:0 20px 0 10px;font-size:11px}.tk-track{animation-duration:30s}}
+@media(prefers-reduced-motion:reduce){.tk-track{animation:none}.tk-label i{animation:none}.tk-view{overflow-x:auto}}
+.qpaper{background:#fff;color:#1d2433;border:1px solid #d9dde6;border-radius:6px;padding:clamp(14px,3vw,28px);box-shadow:0 10px 30px -18px rgba(0,0,0,.4);font-size:15.5px}
+.qhead{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#5d6577;border-bottom:1px solid #d9dde6;padding-bottom:8px;margin-bottom:14px}
+.qtitle{text-align:center;font-weight:800;font-size:18px;letter-spacing:.04em}.qmark{text-align:center;font-style:italic;font-size:14px;margin-bottom:10px}
+.qins{margin:6px 0;line-height:1.6}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:16px}
+.qb{border:1.5px solid #3b2a7a;border-radius:8px;padding:14px;background:#fff}
+.qb p{margin:6px 0 0;line-height:1.6}
+.qb-h{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#3b2a7a;border-radius:4px;padding:2px 8px;margin-bottom:8px}
+.qt{display:block;font-size:14.5px;margin-bottom:10px;text-align:center}
+.qb.news{background:#fbfbf8}.qb.news h4{font:800 17px/1.25 Georgia,"Times New Roman",serif;margin:4px 0;border-bottom:2px solid #1d2433;padding-bottom:6px}
+.qbar{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) 42px;gap:8px;align-items:center;font-size:13.5px;margin:6px 0}
+.qbar .tr{height:14px;background:#eeeaf9;border-radius:3px;overflow:hidden}.qbar .tr i{display:block;height:100%;background:#3b2a7a}
+.qbar .n{text-align:right;font-weight:700}
+.qpie{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center}
+.donut{width:120px;height:120px;border-radius:50%;flex:none;-webkit-mask:radial-gradient(circle,transparent 34%,#000 35%);mask:radial-gradient(circle,transparent 34%,#000 35%);border:1px solid #3b2a7a}
+.qpie ul{list-style:none;margin:0;padding:0;font-size:13.5px;display:grid;gap:5px}
+.qpie li{display:flex;gap:7px;align-items:center}.qpie li i{width:12px;height:12px;border-radius:2px;border:1px solid #3b2a7a;flex:none}.qpie li b{margin-left:auto;padding-left:8px}
+.qinfo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.qinfo div{display:flex;gap:8px;align-items:center;font-size:13.5px;line-height:1.3;padding:8px;border-radius:8px;background:#f3effd}
+.qinfo span{font-size:20px;flex:none;line-height:1}
+@media(max-width:420px){.qinfo{grid-template-columns:minmax(0,1fr)}}
+.qdua{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qdua>div{border-radius:8px;padding:10px;font-size:13.5px}.qdua .pos{background:#e7f7ef}.qdua .neg{background:#fde9ee}
+.qdua ul{margin:6px 0 0;padding-left:18px}
+.qsrc{font-size:12px;color:#6b7385;margin:12px 0 0;font-style:italic}
+.qtips{margin-top:12px;background:var(--bg);border-radius:12px;padding:8px 14px}
+.qboxd summary{font-weight:700}
+.qgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))!important}
+.qb.wide{grid-column:1/-1}
+.qb{display:flex;flex-direction:column}.qb>.qb-h{align-self:flex-start}.qb>.pst,.qb>.ikl,.qb>.atc{flex:1}.ikl{display:flex;flex-direction:column}.ikl ul{flex:1}
+.pst{border-radius:8px;padding:18px 14px;min-height:210px;display:grid;place-items:center;align-content:center;gap:4px;text-align:center;box-shadow:inset 0 0 0 3px #ffffff40}
+.pst svg{margin-bottom:6px}
+.pst .pl0,.pst .pl1{font:800 clamp(18px,2.2vw,24px)/1.1 "Plus Jakarta Sans",Lexend,sans-serif;letter-spacing:.01em}
+.pst .pl1{font-size:clamp(20px,2.6vw,28px)}
+.pst small{font-size:12.5px;opacity:.9;margin-top:6px;font-weight:600}
+.pk{line-height:1.7!important;text-indent:2em}
+.ps{font-size:12px;color:#6b7385;font-style:italic;text-align:right;margin:8px 0 0!important}
+mark.hq{background:#fff3a3;color:inherit;padding:0 2px;border-radius:2px}
+.np{font:700 11px/1 Georgia,serif;letter-spacing:.12em;color:#6b7385;border-bottom:1px solid #1d2433;padding-bottom:6px}
+.ikl{border-radius:8px;overflow:hidden;border:2px solid var(--c)}
+.ih{display:flex;gap:10px;align-items:center;background:var(--c);color:#fff;padding:12px}
+.ih b{display:block;font:800 17px/1.15 "Plus Jakarta Sans",sans-serif}.ih span{font-size:12px;opacity:.9}
+.ikl ul{margin:10px 0;padding:0 14px 0 30px;font-size:13.5px;line-height:1.5}
+.ig{background:#ffe45c;color:#1d2433;font-weight:800;text-align:center;padding:8px;font-size:15px}
+.hub{display:grid;gap:14px;justify-items:center}
+.ht{background:#cfe2f6;border:1.5px solid #1d2433;border-radius:14px;padding:12px 24px;font:800 17px/1.25 "Plus Jakarta Sans",sans-serif;text-align:center;max-width:340px}
+.hl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%}
+.hl div{background:#cfe2f6;border:1.5px solid #1d2433;border-radius:12px;padding:12px;text-align:center;font-size:14px;line-height:1.35;position:relative}
+.hl div:before{content:"";position:absolute;left:50%;top:-13px;border:7px solid transparent;border-bottom-color:#1d2433;transform:translateX(-50%)}
+.lbl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+.lic{width:92px;height:92px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(160deg,#3b2a7a,#6c2bd9);color:#fff}
+.lli{display:grid;gap:8px}.lli div{border:1.5px solid #1d2433;border-radius:4px;padding:8px 10px;font-size:14px;background:#fff}
+.icn{position:relative;height:200px;display:grid;place-items:center}
+.icn .ph{color:#3b2a7a}
+.icn span{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#6c2bd9;transform:rotate(var(--a)) translate(78px) rotate(calc(-1 * var(--a)))}
+.icn span:nth-child(3n){background:#e0457b}.icn span:nth-child(3n+1){background:#1f9bd1}
+.tong{display:flex;justify-content:space-around;gap:6px;text-align:center;font-size:13px}.tong div{display:grid;justify-items:center;gap:4px}
+.atc{display:grid;gap:0;font-size:13.5px;border:1.5px solid #1d2433;border-radius:6px;overflow:hidden}
+.atc>b{background:#3b2a7a;color:#fff;text-align:center;padding:8px;letter-spacing:.06em}
+.atc div{display:grid;grid-template-columns:80px minmax(0,1fr);gap:8px;padding:7px 10px;border-top:1px solid #d9dde6}.atc span{font-weight:700}
+@media(max-width:520px){.hl{grid-template-columns:minmax(0,1fr)}.hl div:before{display:none}.lbl{grid-template-columns:minmax(0,1fr)}.lic{justify-self:center}}
+.mans{background:#fff;color:#1d2433;border:1px solid #d9dde6;border-radius:10px;padding:clamp(14px,3vw,24px)}
+.mans p{line-height:1.85;margin:0 0 12px}
+.mans .lab{display:inline-block;font:700 12px/1 Lexend;color:#fff;background:#3b2a7a;border-radius:4px;padding:4px 7px;margin-right:8px;vertical-align:2px}
+.mleg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}.mleg span{font-size:13px;padding:3px 10px;border-radius:20px}
+.mleg .note{margin-left:auto}
+mark.b1,.mleg .b1{background:#ffe7a3}mark.b2,.mleg .b2{background:#cde8ff}mark.b3,.mleg .b3{background:#d6f5dd}
+mark.b1,mark.b2,mark.b3{color:inherit;padding:1px 2px;border-radius:3px}
+mark sup{font:700 10px Lexend;color:#3b2a7a;margin-left:2px}
+u.pbx,.mleg .pbx{text-decoration:none;box-shadow:inset 0 -3px 0 #c81e74;font-weight:600}.mleg .pbx{background:#fde4ef}
+.qbq{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;margin-top:18px}
+.qbn{width:30px;height:30px;border-radius:50%;background:#3b2a7a;color:#fff;display:grid;place-items:center;font-weight:800}
+.qbst{background:#fafafe}
+.qdim{display:inline-block;font-size:12px;font-weight:700;color:#c81e74;border:1.5px solid #c81e74;border-radius:20px;padding:2px 10px;margin-bottom:8px}
+.hstage{position:relative;padding:18px 10px 10px}
+.hstage .art{position:relative;z-index:2}
+.orb{position:absolute;inset:6% 8% 4%;border-radius:50%;background:radial-gradient(circle at 50% 45%,#ff6fb355,#8b5cf633 45%,transparent 70%);filter:blur(4px);z-index:0}
+.ring{position:absolute;border-radius:50%;border:1.5px dashed #ffffff33;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%)}
+.ring.r1{width:92%;aspect-ratio:1/0.78}.ring.r2{width:110%;aspect-ratio:1/0.9;border-style:solid;border-color:#ffffff14}
+.hchip{position:absolute;z-index:3;display:flex;gap:10px;align-items:center;padding:9px 14px 9px 9px;border-radius:16px;background:#ffffffe8;color:#22164f;box-shadow:0 16px 30px -14px #12053a;backdrop-filter:blur(6px)}
+.hchip .ci{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;flex:none}.hchip .ci svg{width:18px;height:18px}
+.hchip b{display:block;font:800 14px/1.2 "Plus Jakarta Sans",sans-serif}.hchip small{display:block;font-size:11.5px;color:#5e5788}
+.hchip.c1{left:-4%;bottom:12%}.hchip.c2{right:-4%;bottom:20%}
+.hstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.hstats div{border-radius:16px;padding:12px 10px;text-align:center;background:#ffffff14;border:1px solid #ffffff2e;backdrop-filter:blur(6px)}
+.hstats b{display:block;font:800 26px/1 "Plus Jakarta Sans",sans-serif;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hstats span{display:block;font-size:12px;color:#e6dcff;margin-top:6px;line-height:1.25}
+@media(max-width:560px){.hstats{gap:6px}.hstats div{padding:8px 4px;border-radius:12px}.hstats b{font-size:20px}.hstats span{font-size:10.5px;margin-top:4px}.hchip{padding:6px 10px 6px 6px}.hchip .ci{width:28px;height:28px}.hchip b{font-size:12.5px}.hchip small{font-size:10.5px}.hchip.c1{left:0;bottom:4%}.hchip.c2{right:0;bottom:4%}}
+.ued{display:block;width:100%;min-height:520px;border:0;border-radius:0;resize:vertical;padding:4px 18px 32px 72px;font:17px/32px Lexend,sans-serif;color:#1b2a59;background-color:#fff;background-image:linear-gradient(90deg,transparent 56px,var(--pm) 56px 57px,transparent 57px,transparent 60px,var(--pm) 60px 61px,transparent 61px),repeating-linear-gradient(transparent 0 31px,var(--pl) 31px 32px);background-attachment:local;outline:0}
+.ued:focus{box-shadow:none}
+.ubar{position:sticky;top:0;z-index:25;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:16px;background:linear-gradient(135deg,#1a0b4a,#6a1b9a);color:#fff;box-shadow:0 12px 30px -16px #1a0b4a}
+.ubar b{display:block;font:800 17px/1.2 "Plus Jakarta Sans",sans-serif}.ubar span{font-size:13px;color:#ddd3ff}
+.uclock{font:800 34px/1 "Plus Jakarta Sans",sans-serif;color:#ffc83d;font-variant-numeric:tabular-nums}.uclock.low{color:#ff6f8d}
+.uwc{text-align:center}.uwc b{font-size:24px}
+body.ujian-on header,body.ujian-on .appbar{display:none}
+.gtet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;align-items:end}
+.tg{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:600}.tg input{width:20px;height:20px;min-height:0}
+.gstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-top:16px}
+.gstats div{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.gstats b{display:block;font:800 30px/1 "Plus Jakarta Sans",sans-serif}.gstats span{font-size:13px;color:var(--soft)}
+.gstats .up b{color:var(--ok)}
+.gleg{display:flex;gap:14px;font-size:13px;margin-bottom:8px}.gleg span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.gleg .lp:before,.gb .p{background:#b9a7ee}.gleg .lq:before,.gb .q{background:#6c2bd9}
+.gpair{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.gpair>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gb{display:grid;gap:3px}.gb i{display:block;height:12px;border-radius:3px;min-width:2px;position:relative}
+.gb i em{position:absolute;left:calc(100% + 6px);top:-3px;font-style:normal;font-size:12px;white-space:nowrap}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.grow .bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden;grid-column:1/-1}.grow .bar i{display:block;height:100%;background:var(--red)}
+.gitem{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;background:light-dark(#fff,#140f33)}
+.gitem .gh{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.gitem .gh b{font-size:15px}.tag{font-size:12px;font-weight:700;border-radius:20px;padding:2px 10px;background:var(--panel)}
+.tag.pra{background:#ede7ff;color:#3b2a7a}.tag.pasca{background:#3b2a7a;color:#fff}
+.gnilai{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:10px}
+.gnilai input,.gnilai textarea{min-height:40px;padding:7px 10px}
+.gteks{white-space:pre-wrap;background:#fff;color:#1b2a59;border-radius:10px;padding:12px;margin-top:8px;font-size:15px;line-height:1.7;border:1px solid #e3e6ef}
+@media(max-width:600px){.gnilai{grid-template-columns:minmax(0,1fr)}.ued{padding-left:48px;background-image:linear-gradient(90deg,transparent 36px,var(--pm) 36px 37px,transparent 37px,transparent 40px,var(--pm) 40px 41px,transparent 41px),repeating-linear-gradient(transparent 0 31px,var(--pl) 31px 32px)}}
+/* MENU CARDS */
+.menuwrap{position:relative;margin-top:clamp(-96px,-8vw,-64px);z-index:2}
+nav.menu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+nav.menu button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:6px;align-content:start;padding:18px 16px;border-radius:20px;background:light-dark(#fff,#1c1542);box-shadow:0 18px 40px -22px #3a149099,0 2px 0 light-dark(#ece6ff,#2c2455) inset;border:1.5px solid light-dark(#efe9ff,#2c2455);transition:transform .25s,box-shadow .25s,border-color .25s;min-height:44px}
+nav.menu button:hover{transform:translateY(-4px);box-shadow:0 24px 44px -20px #6c2bd9aa}
+nav.menu button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+nav.menu button[aria-selected=true]{border-color:#c81e74;box-shadow:0 22px 44px -18px #c81e7499}
+nav.menu .ic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;color:#fff}
+nav.menu .ic svg{width:26px;height:26px}
+nav.menu .nm{font:800 18px/1.2 "Plus Jakarta Sans",sans-serif;color:var(--ink);display:flex;gap:8px;align-items:baseline;margin-top:6px}
+nav.menu .nm em{font-style:normal;font-size:13px;color:#c81e74}
+nav.menu .ds{font-size:13px;line-height:1.4;color:var(--soft)}
+/* FEATURES */
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.fc{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:18px;background:var(--panel);border:1px solid var(--line);transition:transform .25s}
+.fc:hover{transform:translateY(-3px)}
+.fc .fi{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:#fff}
+.fc .fi svg{width:22px;height:22px}
+.fc b{display:block;font-size:16px;line-height:1.3}.fc span{display:block;font-size:14px;color:var(--soft);margin-top:2px}
+.fhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px;margin-top:34px}
+.fhead h2{margin:0;font:800 clamp(22px,2.6vw,28px)/1.15 "Plus Jakarta Sans",sans-serif}
+.fhead p{margin:0;color:var(--soft)}
+.users{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:14px;padding:8px 14px;border-radius:30px;background:var(--gold);color:#2a1460}
+/* APP BAR */
+.appbar{position:sticky;top:0;z-index:20;background:light-dark(#ffffffe6,#0e0a24e6);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin-top:28px}
+.appbar .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:10px max(4vw,16px)}
+nav.mini{display:flex;gap:4px;flex-wrap:wrap;padding:4px;border-radius:14px;background:var(--panel)}
+nav.mini button{border:0;min-height:40px;padding:6px 14px;border-radius:11px;background:transparent;font-weight:600;font-size:14px;color:var(--soft)}
+nav.mini button b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:11px;margin-right:6px;background:var(--line);color:var(--ink)}
+nav.mini button[aria-selected=true]{background:var(--pri);color:#fff;box-shadow:0 6px 16px -8px #6c2bd9}
+nav.mini button[aria-selected=true] b{background:#ffc83d;color:#2a1460}
+.ctl{display:flex;flex-wrap:wrap;gap:10px}
+.ctl label.f{font-size:12px}
+.ctl select{min-height:40px;padding:7px 10px;font-size:15px}
+.hand{font-family:Kalam,cursive}
+label.f{display:grid;gap:4px;font-size:13px;color:var(--soft)}
+select,input,textarea{font:inherit;font-size:16px;color:var(--ink);background:light-dark(#fff,#140f33);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;transition:border-color .2s,box-shadow .2s}
+select:focus,input:focus,textarea:focus{outline:0;border-color:#8b5cf6;box-shadow:0 0 0 4px #8b5cf633}
+button:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+button{font:inherit;font-size:15px;min-height:44px;padding:9px 16px;border-radius:12px;border:1.5px solid var(--line);background:light-dark(#fff,#1c1542);color:var(--ink);cursor:pointer;font-weight:600;transition:transform .15s,box-shadow .2s,background .2s}
+button:hover{transform:translateY(-1px)}
+button.pri{background:var(--pri);color:#fff;border-color:transparent;box-shadow:0 8px 20px -10px #6c2bd9}
+button.sm{min-height:36px;padding:5px 12px;font-size:14px}
+section[hidden]{display:none}
+h2{font:800 24px/1.15 "Plus Jakarta Sans",Lexend,sans-serif;margin:0 0 12px;letter-spacing:-.01em}
+h3{font-size:17px;margin:0 0 8px}
+.card{background:var(--panel);border-radius:20px;padding:20px;border:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.steps{margin:0;padding-left:20px}.steps li{margin:4px 0}
+.blk{border-left:5px solid #8b5cf6;background:light-dark(#fff,#18123a);box-shadow:0 10px 26px -18px #3a149066;border-radius:0 16px 16px 0;padding:14px;display:grid;gap:8px}
+.blk h3{color:var(--red);font-family:Kalam;font-size:21px;margin:0}
+.blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:14px 0}
+textarea.s{width:100%;resize:vertical;min-height:64px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tw{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px}
+.paper{display:flex;flex-direction:column;position:relative;border:1px solid #d9dde6;border-radius:4px;overflow:hidden;background:#fff;color:#1d2433;box-shadow:0 1px 0 #fff,0 10px 30px -14px rgba(0,0,0,.35);--pl:#c8d4ea;--pm:#e0434f}
+.exam{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:6px 14px;padding:12px 16px 10px 72px;border-bottom:2px solid var(--pm);font-size:13px;color:#4a5263}
+.exam label{display:flex;align-items:end;gap:6px;white-space:nowrap}
+.exam input{flex:1;min-height:30px;border:0;border-bottom:1px dotted #8a93a6;border-radius:0;padding:2px 4px;background:transparent;color:#1d2433;font-size:15px}
+.paper .tt{font:700 24px/1.2 Kalam,cursive;color:#c62a37;background:#fff;padding:14px 16px 6px 72px;min-height:48px}
+#ed{display:block;flex:1;width:100%;min-height:560px;border:0;border-radius:0;resize:vertical;padding:4px 18px 32px 72px;font:17px/32px Lexend,sans-serif;color:#1b2a59;background-color:#fff;background-image:linear-gradient(90deg,transparent 56px,var(--pm) 56px 57px,transparent 57px,transparent 60px,var(--pm) 60px 61px,transparent 61px),repeating-linear-gradient(transparent 0 31px,var(--pl) 31px 32px);background-attachment:local;outline:0}
+.big{font:700 clamp(44px,7vw,64px)/1 Lexend;letter-spacing:-.02em}
+.meter{position:relative;height:18px;border-radius:9px;background:var(--line);overflow:hidden;margin:10px 0 4px}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:9px;transition:width .3s}
+.meter u{position:absolute;top:0;bottom:0;background:var(--hl);opacity:.55}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.msg{font-weight:600;margin:8px 0 0}.good{color:var(--ok)}.bad{color:var(--warn)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:34px;padding:4px 12px;font-size:14px;border-radius:20px;border:1px solid var(--line);background:light-dark(#fff,#1c1542);font-weight:500}
+.chip:hover{background:var(--hl);color:#1b2a59}
+details{border-top:1px solid var(--line);padding:8px 0}summary{cursor:pointer;font-weight:600;min-height:32px}
+.plist{list-style:none;margin:0;padding:0;font-size:14px}.plist li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.side{display:grid;gap:16px;align-content:start}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;text-align:center}
+.ring div{width:118px;height:118px;border-radius:50%;background:var(--panel);display:grid;place-content:center}
+.rb{display:grid;grid-template-columns:150px minmax(0,1fr) 52px;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.rb .bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.rb .bar i{display:block;height:100%;background:var(--ink)}
+.rb span:last-child{text-align:right;white-space:nowrap}
+.iss{border-left:4px solid var(--warn);padding:10px 14px;margin:10px 0;background:var(--bg);border-radius:0 10px 10px 0}
+.iss p{margin:4px 0}.iss q{display:block;font-size:14px;color:var(--soft);margin-top:4px}
+mark{background:var(--hl);color:#1b2a59;padding:0 2px;border-radius:3px}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}td.n{text-align:right}
+.essay p{margin:0 0 14px;line-height:1.8}
+.essay .lab{display:inline-block;font:700 15px Kalam;color:var(--red);margin-right:6px}
+.note{font-size:13px;color:var(--soft)}
+.confirm{display:none;background:var(--hl);color:#1b2a59;border-radius:10px;padding:10px 14px;gap:10px;align-items:center;flex-wrap:wrap}
+.confirm.on{display:flex}
+.pb td:first-child{font-weight:600;white-space:nowrap}
+#ed::placeholder{color:#9aa1b0}
+@media(max-width:1000px){nav.menu{gap:10px}nav.menu button{padding:14px 12px}nav.menu .ds{display:none}nav.menu .nm{font-size:16px}.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}.hart{width:100%;max-width:520px;margin:0 auto;order:-1}}
+@media(max-width:560px){nav.menu{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{grid-template-columns:minmax(0,1fr)}nav.menu .ds{display:none}.appbar .wrap{gap:8px}nav.mini{width:100%;justify-content:space-between}nav.mini button{padding:6px 8px;font-size:13px}nav.mini button b{display:none}.ctl{width:100%}.appbar{position:relative}.ctl label.f{flex:1 1 140px}.ctl select{width:100%}.credit b{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.float{animation:none}html{scroll-behavior:auto}nav.menu button,.fc,button{transition:none}}
+@media(max-width:900px){.tw,.grid2{grid-template-columns:minmax(0,1fr)}#ed{min-height:420px}}
+@media(max-width:600px){.score{grid-template-columns:minmax(0,1fr);justify-items:center}.rb{grid-template-columns:110px minmax(0,1fr) 46px}#ed{padding-left:48px;background-image:linear-gradient(90deg,transparent 36px,var(--pm) 36px 37px,transparent 37px,transparent 40px,var(--pm) 40px 41px,transparent 41px),repeating-linear-gradient(transparent 0 31px,var(--pl) 31px 32px)}.paper .tt,.exam{padding-left:48px}.exam{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.exam label:first-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style></head><body>
+<header>
+<div class="ticker" role="marquee" aria-label="Karangan Pintar Digital: Rancang, Tulis, Kira, Semak. Inovasi Cikgu Azizah Ismail, KVWT.">
+ <div class="tk-label"><i></i>AKTIF</div>
+ <div class="tk-view"><div class="tk-track"><div class="tk-set"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>RANCANG • TULIS • KIRA • SEMAK</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>Inovasi Cikgu Azizah Ismail · KVWT</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>Format SPM 1103/1 Tingkatan 4 &amp; 5</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>Kiraan patah perkataan automatik</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>Semakan tatabahasa dan ejaan segera</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>Teknik I-H-C-P: Isi, Huraian, Contoh, Penegasan</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>Bank penanda wacana &amp; peribahasa</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>Skor dan rubrik dalam sekelip mata</span></div><div class="tk-set" aria-hidden="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>RANCANG • TULIS • KIRA • SEMAK</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>Inovasi Cikgu Azizah Ismail · KVWT</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>Format SPM 1103/1 Tingkatan 4 &amp; 5</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>Kiraan patah perkataan automatik</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>Semakan tatabahasa dan ejaan segera</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>Teknik I-H-C-P: Isi, Huraian, Contoh, Penegasan</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>Bank penanda wacana &amp; peribahasa</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>Skor dan rubrik dalam sekelip mata</span></div></div></div>
+</div>
+<div class="hero">
+ <div class="wrap hgrid">
+  <div>
+   <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14"/></svg>Inovasi PdP Bahasa Melayu</span>
+   <h1>Karangan <span class="g">Pintar</span> Digital</h1>
+   <div class="slogan" aria-label="Rancang, Tulis, Kira, Semak">RANCANG<i></i>TULIS<i></i>KIRA<i></i>SEMAK</div>
+   <p class="lead">Aplikasi pembelajaran karangan berpandu untuk murid Tingkatan 4 dan 5 serta pelajar SVM, mengikut format karangan SPM Bahasa Melayu Kertas 1.</p>
+   <div class="cta">
+    <button class="btn-gold" data-go="rancang"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Mula menulis</button>
+    <button class="btn-ghost" data-go="contoh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Lihat karangan contoh</button>
+   </div>
+   <div class="credit"><span class="av" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg></span>
+    <div><small>Inovasi</small><b>Cikgu Azizah Ismail</b><span>Pensyarah Bahasa Melayu · Kolej Vokasional Wakaf Tembesu (KVWT)</span></div></div>
+  </div>
+  <div class="hart">
+   <div class="hstage">
+    <div class="orb" aria-hidden="true"></div><div class="ring r1" aria-hidden="true"></div><div class="ring r2" aria-hidden="true"></div>
+    <img class="art photo" src="pelajar.jpg" width="847" height="590" alt="Dua orang pelajar, lelaki dan perempuan bertudung, tersenyum sambil menggunakan komputer riba dan tablet aplikasi Karangan Pintar Digital">
+    <div class="hchip c1 float"><span class="ci" style="background:linear-gradient(135deg,#34d399,#0f9d77)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></span><div><b>Format SPM</b><small>Kertas 1 · 1103/1</small></div></div>
+    <div class="hchip c2 float d2"><span class="ci" style="background:linear-gradient(135deg,#ff6fb3,#c81e74)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14"/></svg></span><div><b>Tingkatan 4 &amp; 5</b><small>serta pelajar SVM</small></div></div>
+   </div>
+   <div class="hstats">
+    <div><b id="stA">10</b><span>Soalan Bahagian A</span></div>
+    <div><b id="stB">8</b><span>Soalan Bahagian B</span></div>
+    <div><b id="stP">22</b><span>Peribahasa pilihan</span></div>
+    <div><b>5</b><span>Kriteria semakan</span></div>
+   </div>
+  </div>
+ </div>
+ <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C320 80 560 0 860 24 C1100 44 1280 60 1440 30 V70 H0Z" fill="var(--bg)"/></svg>
+</div>
+
+<div class="band menuwrap" style="padding-top:0;padding-bottom:0"><div class="wrap">
+ <nav class="menu" role="tablist" aria-label="Menu utama">
+  <button role="tab" data-t="rancang"><span class="ic" style="background:linear-gradient(135deg,#ff6fb3,#c81e74)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10h7M8.5 14h7M8.5 18h4"/></svg></span><span class="nm"><em>1</em>Rancang</span><span class="ds">Pilih tajuk dan bina peta rangka I-H-C-P</span></button>
+  <button role="tab" data-t="tulis"><span class="ic" style="background:linear-gradient(135deg,#38bdf8,#2f6bff)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/></svg></span><span class="nm"><em>2</em>Tulis</span><span class="ds">Kertas kajang digital dengan kiraan langsung</span></button>
+  <button role="tab" data-t="semak"><span class="ic" style="background:linear-gradient(135deg,#34d399,#0f9d77)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3M8.5 11l2 2 3.5-4"/></svg></span><span class="nm"><em>3</em>Semak</span><span class="ds">Skor, rubrik dan kesalahan lazim</span></button>
+  <button role="tab" data-t="contoh"><span class="ic" style="background:linear-gradient(135deg,#ffc83d,#f97316)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span class="nm"><em>4</em>Contoh</span><span class="ds">Karangan model beranotasi</span></button>
+  <button role="tab" data-t="bank"><span class="ic" style="background:linear-gradient(135deg,#a78bfa,#6c2bd9)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4v16H4zM10 4h4v16h-4zM15.5 5.2l3.4-.9 3.6 14.6-3.4.9z"/></svg></span><span class="nm"><em>5</em>Bank Bahasa</span><span class="ds">Penanda wacana dan peribahasa</span></button>
+  <button role="tab" data-t="ujian"><span class="ic" style="background:linear-gradient(135deg,#ff8a5c,#e11d48)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></span><span class="nm"><em>6</em>Ujian</span><span class="ds">Praujian dan pascaujian bermasa</span></button>
+ </nav>
+
+ <div class="fhead"><div><h2>Keistimewaan inovasi</h2><p>Semua yang murid perlukan untuk menghasilkan karangan yang lengkap dan tepat.</p></div><span class="users"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.6c2 .7 3.2 2.6 3.6 5.4"/></svg>Sasaran: Tingkatan 4–5 &amp; SVM</span></div>
+ <div class="feat">
+  <div class="fc"><span class="fi" style="background:linear-gradient(135deg,#ff6fb3,#c81e74)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h5v-5h5V9h6M17 6l3 3-3 3"/></svg></span><div><b>Bimbingan langkah demi langkah</b><span>Peta rangka I-H-C-P dijana menjadi ayat permulaan.</span></div></div>
+  <div class="fc"><span class="fi" style="background:linear-gradient(135deg,#38bdf8,#2f6bff)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15v3M8 18h.01M12 18h.01"/></svg></span><div><b>Kiraan perkataan automatik</b><span>Meter sasaran ikut format SPM Bahagian A dan B.</span></div></div>
+  <div class="fc"><span class="fi" style="background:linear-gradient(135deg,#34d399,#0f9d77)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>Semakan tatabahasa dan ejaan</b><span>Kesalahan lazim ditanda terus dalam teks.</span></div></div>
+  <div class="fc"><span class="fi" style="background:linear-gradient(135deg,#ffc83d,#f97316)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-5"/></svg></span><div><b>Skor dan rubrik segera</b><span>Lima kriteria dengan maklum balas jelas.</span></div></div>
+  <div class="fc"><span class="fi" style="background:linear-gradient(135deg,#a78bfa,#6c2bd9)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14"/></svg></span><div><b>Bank bahasa sekali klik</b><span>Penanda wacana dan peribahasa terus ke draf.</span></div></div>
+  <div class="fc"><span class="fi" style="background:linear-gradient(135deg,#ff8a5c,#e11d48)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></span><div><b>Jam latihan peperiksaan</b><span>Latih menulis dalam masa 30 hingga 75 minit.</span></div></div>
+ </div>
+</div></div>
+
+<div class="appbar" id="appbar"><div class="wrap">
+ <nav class="mini" role="tablist" aria-label="Navigasi aplikasi">
+  <button role="tab" data-t="rancang"><b>1</b>Rancang</button>
+  <button role="tab" data-t="tulis"><b>2</b>Tulis</button>
+  <button role="tab" data-t="semak"><b>3</b>Semak</button>
+  <button role="tab" data-t="contoh"><b>4</b>Contoh</button>
+  <button role="tab" data-t="bank"><b>5</b>Bank Bahasa</button>
+  <button role="tab" data-t="ujian"><b>6</b>Ujian</button>
+  <button role="tab" data-t="guru"><b>G</b>Guru</button>
+ </nav>
+ <div class="ctl">
+  <label class="f">Tingkatan<select id="ting"><option value="4">Tingkatan 4</option><option value="5">Tingkatan 5</option></select></label>
+   <label class="f">Bahagian<select id="bhg"></select></label>
+   <label class="f">Jenis karangan<select id="jenis"></select></label>
+ </div>
+</div></div>
+</header>
+
+<main class="band"><div class="wrap">
+<section id="rancang">
+ <div class="grid2">
+  <div class="card"><h2>Format <span id="jn1"></span></h2><ol class="steps" id="langkah"></ol></div>
+  <div class="card"><h2>Pilih tajuk</h2>
+   <label class="f">Bank tajuk<select id="banktajuk"></select></label>
+   <label class="f" style="margin-top:10px">Tajuk karangan (boleh taip sendiri)<input id="tajuk" placeholder="Taip tajuk karangan"></label>
+   <p class="note" id="sasaran"></p></div>
+ </div>
+ <div class="card qcard" style="margin-top:18px"><div class="row" style="justify-content:space-between;align-items:end"><div><h2 style="margin-bottom:4px">Bank soalan SPM Bahagian A</h2><p class="note" style="margin:0">Soalan berformat sebenar dengan bahan rangsangan: petikan, grafik, infografik dan keratan akhbar.</p></div>
+  <label class="f" style="min-width:min(100%,320px)">Pilih soalan<select id="qsel"></select></label></div>
+  <div id="qview" style="margin-top:14px"></div>
+  <details class="qtips"><summary>Panduan isi dan tip menjawab</summary><div id="qisi"></div>
+   <ul class="steps"><li>Sentuh <b>semua bahan</b>. Calon yang tidak menyentuh semua bahan hanya boleh mendapat markah maksimum peringkat Kepujian.</li><li>Karangan Bahagian A ialah huraian pendapat tanpa format. Tulis dalam bentuk karangan berperenggan, bukan senarai poin.</li><li>Tulis antara 150 hingga 200 patah perkataan. Melebihi 210 patah perkataan dihadkan ke peringkat Kepujian.</li></ul></details>
+  <div class="row" style="margin-top:12px"><button class="pri" id="qguna">Jawab soalan ini</button><button id="qlihat">Lihat jawapan contoh</button></div><div id="qans" hidden style="margin-top:14px"></div></div>
+ <div class="card qcard" style="margin-top:18px"><div class="row" style="justify-content:space-between;align-items:end"><div><h2 style="margin-bottom:4px">Bank soalan SPM Bahagian B</h2><p class="note" style="margin:0">Empat soalan bagi setiap set mengikut dimensi: 1 Diri sendiri, 2 Keluarga, 3 Masyarakat, 4 Pendidikan. Pelajar memilih satu soalan dan menulis 350 hingga 500 patah perkataan.</p></div>
+  <label class="f" style="min-width:min(100%,220px)">Pilih set<select id="qbset"><option value="1">Set 1</option><option value="2">Set 2</option></select></label></div>
+  <div id="qbview" style="margin-top:14px"></div><div id="qbpanduan" style="display:grid;gap:8px;margin-top:12px"></div></div>
+ <div class="card" style="margin-top:18px;background:var(--bg);border:1.5px solid var(--line)"><h2>Panjang karangan SPM Bahasa Melayu Kertas 1</h2>
+  <table class="stack"><thead><tr><th>Tahap</th><th>Peperiksaan</th><th>Bahagian</th><th>Panjang ditetapkan</th></tr></thead><tbody id="tahapTab"></tbody></table>
+  <p class="note">Nota skema pemarkahan (percubaan SPM peringkat negeri): Bahagian B – 339 patah perkataan dan ke bawah dihadkan ke peringkat Baik, 511 dan ke atas dihadkan ke peringkat Kepujian. Bahagian A – melebihi 210 patah perkataan dihadkan ke peringkat Kepujian.</p>
+  <p class="note">Sumber: soalan dan skema Percubaan SPM 1103/1 (2023–2025), Kertas Model SPM dan Pentaksiran Akhir Tahun Tingkatan 4 terbitan Pelangi. Semak juga dokumen rasmi Format Pentaksiran Lembaga Peperiksaan, KPM.</p></div>
+ <h2 style="margin-top:26px">Peta rangka karangan</h2>
+ <p class="note">Isi kotak dengan idea ringkas. Tekan <b>Jana rangka</b> untuk menukar idea menjadi ayat permulaan di halaman Tulis.</p>
+ <div class="blk" style="margin-top:12px"><h3>Pendahuluan</h3><textarea class="s" id="pend"></textarea></div>
+ <div class="blocks" id="blocks"></div>
+ <div class="blk"><h3>Penutup</h3><textarea class="s" id="pen" placeholder="cth: rumusan isi, harapan dan seruan"></textarea></div>
+ <div class="row" style="margin-top:16px"><button class="pri" id="jana">Jana rangka ke editor</button><button id="kosongR">Kosongkan rangka</button></div>
+ <div class="confirm" id="cfJana" style="margin-top:10px">Draf dalam editor akan diganti dengan rangka baharu. Teruskan?<button class="sm pri" id="yaJana">Ya, ganti</button><button class="sm" id="takJana">Batal</button></div>
+</section>
+
+<section id="tulis" hidden>
+ <details class="card qboxd" id="qbox" hidden open style="margin-bottom:18px"><summary>Soalan yang sedang dijawab</summary><div id="qboxv" style="margin-top:12px"></div><button class="sm" id="qtutup" style="margin-top:10px">Tutup soalan</button></details>
+ <div class="tw">
+  <div class="paper"><div class="exam"><label>Nama <input id="nama" autocomplete="off"></label><label>Kelas <input id="kelas" autocomplete="off"></label><label>Tarikh <input id="tarikh" autocomplete="off"></label></div><div class="tt" id="ttl"></div><textarea id="ed" spellcheck="false" placeholder="Mula menulis karangan di sini. Tekan Enter untuk perenggan baharu."></textarea></div>
+  <aside class="side">
+   <div class="card"><div class="row" style="justify-content:space-between;align-items:baseline"><span class="big" id="wc">0</span><span class="note">patah perkataan</span></div>
+    <div class="meter"><u id="zone"></u><i id="mbar" style="width:0"></i></div>
+    <div class="scale" id="scale"></div>
+    <p class="msg" id="wmsg"></p>
+    <p class="note" id="wstat"></p>
+    <ul class="plist" id="plist"></ul></div>
+   <div class="card"><h3>Jam latihan</h3><div class="row"><span class="big" id="clock" style="font-size:36px">60:00</span>
+    <select id="mins" style="min-height:40px"><option>30</option><option>45</option><option selected>60</option><option>75</option></select></div>
+    <div class="row" style="margin-top:8px"><button class="sm pri" id="tGo">Mula</button><button class="sm" id="tRe">Set semula</button></div></div>
+   <div class="card"><h3>Penanda wacana</h3><p class="note" style="margin-top:0">Klik untuk masukkan di kedudukan kursor.</p><div id="pwSide"></div></div>
+   <div class="row"><button class="pri" id="keSemak">Semak karangan</button><button id="salin">Salin teks</button><button id="kosong">Kosongkan</button></div>
+   <div class="confirm" id="cfKosong">Padam semua teks draf?<button class="sm pri" id="yaKosong">Ya, padam</button><button class="sm" id="takKosong">Batal</button></div>
+   <p class="note" id="info"></p>
+  </aside>
+ </div>
+</section>
+
+<section id="semak" hidden>
+ <div class="row" style="justify-content:space-between"><h2 id="smkT" style="margin:0">Hasil semakan</h2><button class="sm" id="balik" hidden>Semak draf saya</button></div>
+ <div id="hasil" style="margin-top:16px"></div>
+</section>
+
+<section id="contoh" hidden>
+ <div class="grid2" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)">
+  <div class="card essay" style="background:var(--bg);border:1.5px solid var(--line)"><h2 class="hand" style="color:var(--red);font-size:28px">Langkah-langkah Mengamalkan Gaya Hidup Sihat dalam Kalangan Remaja</h2><div id="essay"></div></div>
+  <div class="side"><div class="card"><h3>Teknik I-H-C-P</h3><p style="margin:0">Setiap perenggan isi dibina dengan empat lapis:</p><ol class="steps"><li><b>Isi</b> – ayat topik</li><li><b>Huraian</b> – mengapa / bagaimana</li><li><b>Contoh</b> – bukti, situasi sebenar</li><li><b>Penegasan</b> – kesan atau rumusan kecil</li></ol></div>
+  <div class="card"><h3>Cuba semak contoh ini</h3><p class="note" style="margin-top:0">Lihat bagaimana karangan contoh mendapat skor tinggi.</p><button class="pri" id="anaContoh">Analisis karangan contoh</button></div>
+  <p class="note">Karangan contoh ini ditulis khas untuk latihan dalam aplikasi ini, mengikut format SPM Bahagian B (350–500 patah perkataan).</p></div>
+ </div>
+</section>
+
+<section id="ujian" hidden>
+ <div id="uMula">
+  <div class="grid2">
+   <div class="card"><h2>Praujian dan pascaujian</h2>
+    <p style="margin-top:0">Ujian karangan Bahagian A (150–200 patah perkataan) bermasa. Jawapan dihantar terus kepada guru dan setiap pelajar hanya boleh menduduki setiap ujian <b>sekali</b>.</p>
+    <div id="uStatus" class="chips" style="margin-bottom:12px"></div>
+    <form id="uForm" style="display:grid;gap:10px">
+     <label class="f">Nama penuh<input id="uNama" required maxlength="80" autocomplete="name"></label>
+     <label class="f">Kelas<input id="uKelas" required maxlength="40" placeholder="cth: 4 SVM ELEKTRIK"></label>
+     <label class="f">Ujian<select id="uJenis"></select></label>
+     <button class="pri" type="submit">Mula ujian</button>
+    </form>
+    <p class="msg" id="uMsg"></p></div>
+   <div class="card"><h2>Semak markah saya</h2>
+    <p class="note" style="margin-top:0">Taip nama dan kelas yang sama seperti semasa menduduki ujian.</p>
+    <form id="rForm" style="display:grid;gap:10px">
+     <label class="f">Nama penuh<input id="rNama" required maxlength="80"></label>
+     <label class="f">Kelas<input id="rKelas" required maxlength="40"></label>
+     <button type="submit">Semak markah</button>
+    </form>
+    <div id="rHasil" style="margin-top:12px"></div></div>
+  </div>
+ </div>
+ <div id="uRuang" hidden>
+  <div class="ubar"><div><b id="uTajuk">Praujian</b><span id="uSiapa"></span></div><div class="uclock" id="uClock">45:00</div><div class="uwc"><b id="uWc">0</b><span>patah perkataan</span></div><button class="pri" id="uHantar">Hantar jawapan</button></div>
+  <div class="confirm" id="cfHantar" style="margin:12px 0">Hantar jawapan sekarang? Jawapan tidak boleh diubah selepas dihantar.<button class="sm pri" id="yaHantar">Ya, hantar</button><button class="sm" id="takHantar">Batal</button></div>
+  <div id="uSoalan" style="margin:16px 0"></div>
+  <div class="paper"><div class="tt">Jawapan</div><textarea id="ued" class="ued" spellcheck="false" placeholder="Tulis karangan anda di sini: Pendahuluan, Isi 1, Isi 2 dan Kesimpulan dengan peribahasa."></textarea></div>
+  <p class="msg" id="uMsg2"></p>
+ </div>
+ <div id="uSelesai" hidden></div>
+</section>
+
+<section id="guru" hidden>
+ <div id="gLogin" class="card" style="max-width:520px;margin:0 auto"><h2>Log masuk guru</h2>
+  <p class="note" style="margin-top:0">Gunakan e-mel dan kata laluan akaun guru BINA AYAT PRO DIGITAL.</p>
+  <form id="gForm" style="display:grid;gap:10px">
+   <label class="f">E-mel<input id="gEmel" type="email" required autocomplete="username"></label>
+   <label class="f">Kata laluan<input id="gPw" type="password" required autocomplete="current-password"></label>
+   <button class="pri" type="submit">Log masuk</button>
+  </form><p class="msg" id="gMsg"></p></div>
+ <div id="gPanel" hidden>
+  <div class="row" style="justify-content:space-between"><div><h2 style="margin:0">Papan pemuka guru</h2><p class="note" style="margin:2px 0 0" id="gSiapa"></p></div><div class="row"><button class="sm" id="gMuat">Muat semula</button><button class="sm" id="gKeluar">Log keluar</button></div></div>
+  <div class="card" style="margin-top:16px"><h3>Tetapan ujian</h3>
+   <div class="gtet">
+    <label class="f">Soalan praujian<select id="tPra"></select></label>
+    <label class="f">Soalan pascaujian<select id="tPasca"></select></label>
+    <label class="f">Masa (minit)<input id="tMasa" type="number" min="10" max="120"></label>
+    <label class="tg"><input type="checkbox" id="tPraBuka"> Praujian dibuka</label>
+    <label class="tg"><input type="checkbox" id="tPascaBuka"> Pascaujian dibuka</label>
+    <button class="pri sm" id="tSimpan">Simpan tetapan</button>
+   </div><p class="note" id="tMsg" style="margin-bottom:0"></p></div>
+  <div class="row" style="margin-top:16px"><label class="f">Tapis kelas<select id="gKelas"></select></label></div>
+  <div class="gstats" id="gStats"></div>
+  <div class="grid2" style="margin-top:16px">
+   <div class="card"><h3>Praujian berbanding pascaujian (markah /30)</h3><div class="gleg"><span class="lp">Praujian</span><span class="lq">Pascaujian</span></div><div id="gChart"></div></div>
+   <div class="card"><h3>Kesalahan paling kerap</h3><div id="gErr"></div><h3 style="margin-top:16px">Liputan bahan rangsangan</h3><div id="gLip"></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Senarai karangan</h3><div class="row"><select id="gJenis" style="min-height:36px"><option value="">Semua ujian</option><option value="pra">Praujian</option><option value="pasca">Pascaujian</option></select><button class="sm" id="gCsv">Muat turun CSV</button><button class="sm" id="gSalin">Salin CSV</button></div></div>
+   <p class="note">Markah /30 ialah markah guru. Jika belum dinilai, anggaran automatik (skor /50 × 30/50) dipaparkan dalam kurungan.</p>
+   <div id="gList"></div></div>
+ </div>
+</section>
+
+<section id="bank" hidden>
+ <div class="grid2">
+  <div class="card"><h2>Penanda wacana</h2><div id="pwBank"></div></div>
+  <div class="card"><h2>Peribahasa pilihan</h2><p class="note" style="margin-top:0">Tekan Sisip untuk masukkan ke dalam draf.</p>
+   <table><thead><tr><th>Peribahasa</th><th>Maksud</th><th></th></tr></thead><tbody id="pbTab" class="pb"></tbody></table></div>
+ </div>
+</section>
+</div></main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const J={
+fakta:{n:'Fakta / perbincangan',l:['<b>Pendahuluan</b> – pernyataan umum, isu semasa dan soalan retorik','<b>Isi</b> – satu isi satu perenggan, dibina dengan teknik Isi, Huraian, Contoh, Penegasan','<b>Penutup</b> – rumusan isi, harapan dan seruan'],b:['Isi 1','Isi 2','Isi 3','Isi 4'],m:['Isi utama (cth: remaja perlu makan makanan seimbang)','Huraian – mengapa / bagaimana','Contoh','Penegasan / kesan'],mula:['Pertama sekali,','Selain itu,','Seterusnya,','Akhir sekali,'],sam:['Hal ini demikian kerana','Sebagai contoh,','Tuntasnya,'],t:['Langkah-langkah mengamalkan gaya hidup sihat dalam kalangan remaja','Kepentingan amalan membaca kepada pelajar','Cara-cara memupuk perpaduan dalam kalangan masyarakat Malaysia','Kesan penggunaan media sosial secara berlebihan'],ph:'cth: Dewasa ini, isu ... semakin hangat diperkatakan. Persoalannya, ...?'},
+naratif:{n:'Naratif / cerita',l:['<b>Permulaan</b> – perkenalkan watak, masa dan tempat dengan gambaran menarik','<b>Perkembangan</b> – peristiwa berlaku satu demi satu, masukkan dialog dan perasaan watak','<b>Klimaks</b> – saat paling tegang dalam cerita','<b>Peleraian dan penutup</b> – masalah selesai, nyatakan pengajaran'],b:['Peristiwa awal','Konflik bermula','Klimaks','Peleraian'],m:['Apa yang berlaku','Perasaan watak / suasana','Dialog watak dalam tanda petik','Kesan / tindakan seterusnya'],mula:['Pada suatu hari,','Tiba-tiba,','Pada saat itu,','Akhirnya,'],sam:['','',''],t:['Pengalaman yang tidak dapat saya lupakan','Hari pertama di sekolah baharu','Kejujuran membawa berkat'],ph:'cth: Pagi itu cuaca cerah. Burung-burung berkicauan riang ...'},
+surat:{n:'Surat kiriman rasmi',l:['Alamat pengirim, alamat penerima dan tarikh','Salam hormat (Tuan/Puan,) dan tajuk surat dalam huruf besar','Perenggan pertama menyatakan tujuan; perenggan seterusnya bernombor, satu perkara satu perenggan','Penutup: Sekian, terima kasih. Yang benar, tandatangan dan nama penuh'],b:['Perkara 2','Perkara 3','Perkara 4','Perkara 5'],m:['Perkara','Penjelasan','Bukti / contoh','Cadangan / permohonan'],mula:['2.','3.','4.','5.'],sam:['Hal ini demikian kerana','Sebagai contoh,','Oleh itu,'],t:['Aduan tentang kerosakan kemudahan awam di taman perumahan','Permohonan menjalankan lawatan sambil belajar','Cadangan menceriakan kawasan sekolah'],ph:'cth: Dengan segala hormatnya, perkara di atas adalah dirujuk.',pre:'Alamat pengirim\n\nAlamat penerima\n\nTarikh\n\nTuan/Puan,\n\n{T}',post:'Sekian, terima kasih.\n\nYang benar,\n\nTandatangan\nNAMA PENUH'},
+ucapan:{n:'Ucapan',l:['<b>Sapaan hadirin</b> mengikut susunan kedudukan: pengerusi, pengetua, guru, rakan','<b>Pengenalan</b> – tujuan dan tajuk ucapan','<b>Isi</b> – setiap isi dengan huraian dan contoh; sapa hadirin sesekali','<b>Penutup</b> – rumusan, harapan, mohon maaf dan terima kasih'],b:['Isi 1','Isi 2','Isi 3','Isi 4'],m:['Isi utama','Huraian','Contoh','Penegasan'],mula:['Hadirin yang dihormati sekalian, perkara pertama ialah','Selain itu,','Seterusnya, hadirin sekalian,','Akhir sekali,'],sam:['Hal ini demikian kerana','Sebagai contoh,','Jelaslah bahawa'],t:['Ucapan sempena Hari Guru: Jasa guru','Ucapan sempena Minggu Kesihatan: Amalan gaya hidup sihat','Ucapan ketua pelajar: Peranan pelajar menjaga nama baik sekolah'],ph:'cth: Pada pagi yang mulia ini, saya ingin menyampaikan ucapan bertajuk ...',pre:'Terima kasih, saudara pengerusi majlis. Yang Berusaha Tuan Pengetua, barisan guru dan rakan-rakan yang saya hormati sekalian.',post:'Sekian, terima kasih.'},
+laporan:{n:'Laporan',l:['<b>Tajuk laporan</b> dalam huruf besar','<b>Pendahuluan</b> – nama aktiviti, tarikh, masa, tempat dan penganjur','<b>Isi</b> – aktiviti mengikut urutan masa','<b>Penutup</b> – rumusan dan kesan aktiviti; Laporan disediakan oleh, tandatangan, nama, jawatan dan tarikh'],b:['Aktiviti 1','Aktiviti 2','Aktiviti 3','Aktiviti 4'],m:['Aktiviti','Butiran masa dan tempat','Siapa yang terlibat','Kesan / hasil'],mula:['Majlis dimulakan dengan','Selepas itu,','Seterusnya,','Majlis diakhiri dengan'],sam:['','',''],t:['Laporan Program Gotong-royong Perdana Sekolah','Laporan Sambutan Bulan Kemerdekaan','Laporan Kem Kepimpinan Pengawas'],ph:'cth: Program ... telah diadakan pada ... bertempat di ... anjuran ...',pre:'{T}',post:'Laporan disediakan oleh,\n\nTandatangan\nNAMA PENUH\nJawatan\nTarikh'},
+auto:{n:'Autobiografi',l:['<b>Pengenalan</b> – "saya" (benda, haiwan atau watak) memperkenalkan diri dan asal-usul','<b>Peristiwa penting</b> mengikut urutan masa','<b>Perasaan</b> dan pengalaman "saya" pada setiap peristiwa','<b>Penutup</b> – keadaan kini dan pengajaran'],b:['Asal-usul saya','Peristiwa gembira','Peristiwa sedih','Keadaan kini'],m:['Peristiwa','Perasaan saya (cth: sangat gembira)','Gambaran','Pengajaran'],mula:['','Pada suatu hari,','Kemudian,','Kini,'],sam:['Saya berasa','',''],t:['Autobiografi sebuah basikal','Autobiografi sebatang pokok di halaman sekolah','Autobiografi sebuah buku teks'],ph:'cth: Saya sebuah basikal berwarna merah. Saya dilahirkan di sebuah kilang ...'}
+};
+const PW={'Pendahuluan':['Dewasa ini,','Sejak kebelakangan ini,','Pada era globalisasi ini,','Dalam arus pemodenan ini,','Persoalannya,'],'Memulakan isi':['Pertama sekali,','Selain itu,','Seterusnya,','Di samping itu,','Tambahan pula,','Lebih-lebih lagi,','Akhir sekali,'],'Huraian dan contoh':['Hal ini demikian kerana','Hal ini dikatakan demikian kerana','Sebagai contoh,','Contohnya,','Misalnya,','Umpamanya,','Oleh itu,','Justeru,','Oleh hal yang demikian,'],'Penegasan':['Tuntasnya,','Jelaslah bahawa','Ringkasnya,','Natijahnya,'],'Penutup':['Kesimpulannya,','Sebagai rumusan,','Intihanya,','Konklusinya,','Akhir kalam,']};
+const PB=[['Melentur buluh biarlah dari rebungnya','Mendidik anak biarlah sejak kecil','melentur buluh'],['Bagai aur dengan tebing','Saling membantu antara satu sama lain','aur dengan tebing'],['Berat sama dipikul, ringan sama dijinjing','Bersama-sama dalam susah dan senang','berat sama dipikul'],['Bersatu teguh, bercerai roboh','Perpaduan membawa kekuatan','bersatu teguh'],['Sambil menyelam minum air','Melakukan dua pekerjaan serentak','sambil menyelam'],['Mencegah lebih baik daripada mengubati','Berjaga-jaga sebelum ditimpa masalah','mencegah lebih baik'],['Di mana ada kemahuan, di situ ada jalan','Usaha yang bersungguh-sungguh akan berjaya','ada kemahuan'],['Seperti katak di bawah tempurung','Berpengetahuan cetek kerana tidak meneroka dunia luar','katak di bawah tempurung'],['Hendak seribu daya, tak hendak seribu dalih','Jika mahu, pelbagai cara akan dicari','seribu daya'],['Genggam bara api biar sampai jadi arang','Melakukan sesuatu hingga berjaya','genggam bara'],['Seperti kacang lupakan kulit','Melupakan jasa orang yang membantu','kacang lupakan kulit'],['Bagai menatang minyak yang penuh','Menjaga dengan penuh kasih sayang','menatang minyak'],['Alah bisa tegal biasa','Kerja yang sukar menjadi mudah jika selalu dilakukan','alah bisa'],['Air dicincang tidak akan putus','Pertalian saudara tidak akan putus','air dicincang'],['Yang dikejar tak dapat, yang dikendong berciciran','Mengejar sesuatu yang belum pasti hingga kehilangan yang sedia ada','yang dikendong'],['Ilmu pelita hidup','Ilmu membimbing kehidupan','ilmu pelita hidup'],['Rajin dan usaha tangga kejayaan','Kejayaan dicapai melalui kerajinan','tangga kejayaan'],['Bulat air kerana pembetung, bulat manusia kerana muafakat','Kata sepakat dicapai melalui perbincangan','bulat manusia'],['Sediakan payung sebelum hujan','Berjaga-jaga sebelum sesuatu berlaku','payung sebelum hujan'],['Bahasa jiwa bangsa','Bahasa melambangkan jati diri bangsa','bahasa jiwa bangsa'],['Ikut hati mati, ikut rasa binasa','Menurut hawa nafsu membawa padah','ikut hati mati'],['Nasi sudah menjadi bubur','Perkara yang sudah terjadi tidak dapat diperbaiki lagi','menjadi bubur']];
+const ESSAY=[['Pendahuluan','Kesihatan ialah harta yang tidak ternilai harganya. Bak kata orang tua-tua, mencegah lebih baik daripada mengubati. Namun begitu, dewasa ini semakin ramai remaja yang terjebak dengan gaya hidup tidak sihat seperti mengambil makanan segera secara berlebihan, kurang bersenam dan tidur lewat malam. Persoalannya, apakah langkah-langkah yang wajar diambil oleh remaja untuk mengamalkan gaya hidup sihat?'],['Isi 1','Pertama sekali, remaja perlu mengamalkan pemakanan yang seimbang. Hal ini demikian kerana makanan yang berkhasiat membekalkan tenaga dan nutrien yang diperlukan oleh tubuh badan yang sedang membesar. Mereka hendaklah mengambil banyak sayur-sayuran, buah-buahan dan bijirin serta mengurangkan makanan yang tinggi kandungan gula, garam dan lemak. Sebagai contoh, pelajar boleh menggantikan minuman bergas dengan air kosong dan membawa bekal dari rumah ke sekolah. Tuntasnya, pemakanan yang seimbang dapat menjamin tubuh badan yang cergas dan minda yang cerdas.'],['Isi 2','Selain itu, golongan muda juga perlu bersenam secara berkala. Bersenam sekurang-kurangnya tiga kali seminggu selama 30 minit dapat menguatkan jantung, membakar lemak berlebihan dan mengurangkan tekanan. Pelajar boleh menyertai aktiviti kokurikulum seperti bola sepak, bola jaring atau olahraga di sekolah. Di samping itu, aktiviti riadah bersama-sama keluarga pada hujung minggu seperti berbasikal dan berjoging dapat merapatkan hubungan kekeluargaan. Bak kata pepatah, sambil menyelam minum air, mereka bukan sahaja sihat malah keluarga turut bahagia.'],['Isi 3','Seterusnya, remaja haruslah mendapatkan rehat dan tidur yang mencukupi. Pakar kesihatan mencadangkan remaja tidur selama lapan hingga sepuluh jam sehari. Kekurangan tidur boleh menyebabkan seseorang mudah letih, sukar memberikan tumpuan dan lemah daya ingatan. Malangnya, ramai anak muda yang leka bermain permainan dalam talian dan melayari media sosial sehingga larut malam. Oleh itu, mereka perlu bijak mengurus masa dan menetapkan waktu tidur yang tetap. Jelaslah bahawa tidur yang cukup membolehkan pelajar memberikan tumpuan sepenuhnya semasa belajar di dalam kelas.'],['Isi 4','Akhir sekali, remaja perlu menjauhi tabiat buruk seperti merokok, menghisap vape dan menyalahgunakan dadah. Tabiat ini bukan sahaja merosakkan kesihatan malah boleh menghancurkan masa depan. Sebagai contoh, penggunaan vape dalam kalangan pelajar sekolah boleh menyebabkan kerosakan paru-paru dan ketagihan nikotin. Oleh hal yang demikian, golongan muda hendaklah bijak memilih rakan sebaya yang berakhlak mulia kerana rakan yang baik akan membimbing kita ke arah kebaikan.'],['Penutup','Kesimpulannya, gaya hidup sihat dapat diamalkan melalui pemakanan seimbang, senaman berkala, rehat yang cukup dan menjauhi tabiat buruk. Generasi muda ialah pemimpin masa depan yang akan menerajui pembangunan negara kelak. Oleh itu, marilah kita mengamalkan gaya hidup sihat dari sekarang kerana melentur buluh biarlah dari rebungnya.']];
+
+let S={t:4,b:'B',j:'fakta',tajuk:J.fakta.t[0],pend:'',blok:[],pen:'',draf:''};
+try{const s=JSON.parse(localStorage.getItem('karangPintar')||'null');if(s)S=Object.assign(S,s)}catch(e){}
+if(!(S.t>=4&&S.t<=5))S.t=4;if(!J[S.j])S.j='fakta';
+const save=()=>{try{localStorage.setItem('karangPintar',JSON.stringify(S))}catch(e){}};
+const TK={a:{A:{n:'Bahagian A · Karangan respons terhad',x:'SPM 1103/1 Kertas 1',min:150,max:200,hi:211,isi:2,p:4,pb:1,pw:4,sh:[.2,.3,.3,.2],nm:['Pendahuluan','Isi 1','Isi 2','Kesimpulan']},B:{n:'Bahagian B · Karangan respons terbuka',x:'SPM 1103/1 Kertas 1',min:350,max:500,lo:339,hi:511,isi:4,p:6,pb:2,pw:8}}};
+const tk=()=>TK.a[S.b]||TK.a.B;
+const nb=()=>tk().isi;
+const rng=T=>T.max?`${T.min}–${T.max}`:`tidak kurang daripada ${T.min}`;
+const parRec=(T,n,i)=>{if(T.sh&&n===T.sh.length){const top=T.max||T.min;return [Math.round(T.min*T.sh[i]),Math.round(top*T.sh[i]),T.nm[i]]}const top=T.max||Math.round(T.min*1.6);if(n<=1)return [T.min,top,'Karangan'];const sh=i===0?.15:i===n-1?.12:.73/Math.max(1,n-2);return [Math.round(T.min*sh),Math.round(top*sh),i===0?'Pendahuluan':i===n-1?'Penutup':'Isi']};
+const wordsOf=t=>(t.match(/[A-Za-zÀ-ž0-9]+(?:[-'][A-Za-zÀ-ž0-9]+)*/g)||[]);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1),low=s=>s.charAt(0).toLowerCase()+s.slice(1);
+const dot=s=>/[.!?"”]$/.test(s)?s:s+'.';
+
+/* tabs */
+const tabs=[...document.querySelectorAll('nav button')];
+function go(t){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==t);if(t==='tulis')upd();if(t==='semak'&&!viewModel)runSemak(S.draf,false)}
+tabs.forEach(b=>b.onclick=()=>{viewModel=false;go(b.dataset.t)});
+const toMain=()=>{const y=document.querySelector('main').getBoundingClientRect().top+scrollY-$('appbar').offsetHeight-6;if(Math.abs(scrollY-y)>40)scrollTo({top:y})};
+tabs.forEach(b=>b.addEventListener('click',()=>{if(b.closest('.menu')||scrollY>document.querySelector('main').offsetTop)toMain()}));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{tabs.find(x=>x.dataset.t===b.dataset.go).click();toMain()});
+
+/* rancang */
+$('jenis').innerHTML=Object.entries(J).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('');
+function renderR(){const j=J[S.j],T=tk(),lv='a';$('ting').value=S.t;
+ $('bhg').innerHTML=['A','B'].map(k=>`<option value="${k}"${k===S.b?' selected':''}>${TK[lv][k].n}</option>`).join('');
+ $('tahapTab').innerHTML=[['a','Tingkatan 4–5 / SVM']].flatMap(([l,nm])=>['A','B'].map(k=>{const t=TK[l][k];return `<tr${t===T?' style="background:var(--hl);color:#1b2a59"':''}><td>${nm}</td><td>${t.x}</td><td>${t.n}</td><td><b>${rng(t)}</b> patah perkataan</td></tr>`})).join('');$('jenis').value=S.j;$('jn1').textContent=j.n.toLowerCase();
+ $('langkah').innerHTML=j.l.map(x=>`<li>${x}</li>`).join('');
+ $('banktajuk').innerHTML='<option value="">Pilih tajuk contoh…</option>'+j.t.map(x=>`<option>${esc(x)}</option>`).join('');
+ $('tajuk').value=S.tajuk;$('pend').value=S.pend;$('pend').placeholder=j.ph;$('pen').value=S.pen;
+ const n=nb();$('sasaran').innerHTML=`Sasaran Tingkatan ${S.t} · ${T.x}, ${T.n}: <b>${rng(T)} patah perkataan</b>, ${n} isi, ${T.p===1?'satu perenggan':T.p+' perenggan'}${T.pb?', sekurang-kurangnya '+T.pb+' peribahasa':''}.`+(T.sh?` Struktur: <b>${T.nm.join(' → ')}</b> (peribahasa dalam kesimpulan).`:'');
+ $('pen').placeholder=T.sh?'cth: rumusan isi dan sekurang-kurangnya satu peribahasa':'cth: rumusan isi, harapan dan seruan';
+ $('blocks').innerHTML=Array.from({length:n},(_,i)=>`<div class="blk"><h3>${j.b[i]}</h3>${j.m.map((m,k)=>`<textarea class="s" data-i="${i}" data-k="${k}" placeholder="${esc(m)}" aria-label="${j.b[i]} – ${esc(m)}">${esc((S.blok[i]||[])[k]||'')}</textarea>`).join('')}</div>`).join('');
+ $('ttl').textContent=S.tajuk||'Tajuk karangan';}
+$('blocks').addEventListener('input',e=>{const t=e.target;if(!t.dataset.k)return;const i=+t.dataset.i,k=+t.dataset.k;(S.blok[i]=S.blok[i]||[])[k]=t.value;save()});
+$('ting').onchange=e=>{S.t=+e.target.value;save();renderR();upd()};
+$('bhg').onchange=e=>{S.b=e.target.value;save();renderR();upd()};
+$('jenis').onchange=e=>{S.j=e.target.value;S.tajuk='';save();renderR()};
+$('banktajuk').onchange=e=>{if(e.target.value){S.tajuk=e.target.value;$('tajuk').value=S.tajuk;$('ttl').textContent=S.tajuk;save()}};
+$('tajuk').oninput=e=>{S.tajuk=e.target.value;$('ttl').textContent=S.tajuk||'Tajuk karangan';save()};
+$('pend').oninput=e=>{S.pend=e.target.value;save()};$('pen').oninput=e=>{S.pen=e.target.value;save()};
+$('kosongR').onclick=()=>{S.pend='';S.pen='';S.blok=[];save();renderR()};
+function bina(){const j=J[S.j],p=[];
+ if(j.pre)p.push(j.pre.replace('{T}',(S.tajuk||'TAJUK').toUpperCase()));
+ if(S.pend.trim())p.push(dot(cap(S.pend.trim())));
+ for(let i=0;i<nb();i++){const b=S.blok[i]||[],s=[];b.forEach((v,k)=>{v=(v||'').trim();if(!v)return;const c=k?j.sam[k-1]:j.mula[i];
+  if(/^["“]/.test(v)){s.push(v);return}s.push(c&&/:$/.test(c)?(s.length?'':c+'\n')+cap(v):dot(c?(/\.$/.test(c)?c+' '+cap(v):c+' '+low(v)):cap(v)))});if(s.length)p.push(s.join(/:$/.test(j.mula[i]||'')?'\n':' '))}
+ if(S.pen.trim())p.push(dot(cap(S.pen.trim())));if(tk().p===1){return (j.pre?p[0]+'\n\n':'')+(j.pre?p.slice(1):p).join(' ')+(j.post?'\n\n'+j.post:'')}if(j.post)p.push(j.post);return p.join('\n\n')}
+$('jana').onclick=()=>{if(S.draf.trim())$('cfJana').classList.add('on');else doJana()};
+function doJana(){S.draf=bina();$('ed').value=S.draf;save();$('cfJana').classList.remove('on');go('tulis');$('info').textContent='Rangka dijana. Kembangkan setiap ayat dengan huraian anda sendiri.'}
+$('yaJana').onclick=doJana;$('takJana').onclick=()=>$('cfJana').classList.remove('on');
+
+/* tulis */
+const ed=$('ed');ed.value=S.draf;
+['nama','kelas','tarikh'].forEach(k=>{$(k).value=S[k]||(k==='tarikh'?new Date().toLocaleDateString('ms-MY'):'');$(k).oninput=e=>{S[k]=e.target.value;save()}});
+ed.oninput=()=>{S.draf=ed.value;save();upd()};
+const paras=t=>t.split(/\n+/).map(x=>x.trim()).filter(x=>wordsOf(x).length);
+function upd(){const t=ed.value,w=wordsOf(t).length,ps=paras(t),sen=t.split(/[.!?]+/).filter(x=>wordsOf(x).length).length;
+ const T=tk(),top=T.max?Math.round(T.max*1.2):T.min*2;
+ $('wc').textContent=w;$('mbar').style.width=Math.min(100,w/top*100)+'%';
+ $('zone').style.left=(T.min/top*100)+'%';$('zone').style.width=(((T.max||top)-T.min)/top*100)+'%';
+ $('scale').innerHTML=`<span>0</span><span>${T.min}</span>${T.max?`<span>${T.max}</span>`:''}<span>${top}</span>`;
+ const m=$('wmsg');
+ if(!w){m.className='msg bad';m.textContent='Belum ada teks. Sasaran: '+rng(T)+' patah perkataan.'}
+ else if(w<T.min){m.className='msg bad';m.textContent=`Perlu ${T.min-w} patah perkataan lagi untuk mencapai ${T.min}.`+(T.lo&&w<=T.lo?` Skema: ${T.lo} ke bawah dihadkan ke peringkat Baik.`:'')}
+ else if(!T.max||w<=T.max){m.className='msg good';m.textContent=T.max?`Dalam julat ${T.min}–${T.max}. Bagus!`:`Sudah melebihi minimum ${T.min}. Bagus!`}
+ else{m.className='msg bad';m.textContent=`Melebihi ${w-T.max} patah perkataan. Ringkaskan huraian.`+(T.hi&&w>=T.hi?' Skema: panjang ini boleh dihadkan ke peringkat Kepujian.':'')}
+ $('wstat').textContent=`${ps.length} perenggan · ${sen} ayat · sasaran ${T.p} perenggan`;
+ $('plist').innerHTML=ps.map((p,i)=>`<li><span>Perenggan ${i+1}</span><span>${wordsOf(p).length} pp</span></li>`).join('')}
+function sisip(t){const a=ed.selectionStart,b=ed.selectionEnd,bf=ed.value.slice(0,a);const pad=bf&&!/\s$/.test(bf)?' ':'';ed.value=bf+pad+t+' '+ed.value.slice(b);const c=(bf+pad+t+' ').length;ed.focus();ed.setSelectionRange(c,c);S.draf=ed.value;save();upd()}
+const pwHTML=()=>Object.entries(PW).map(([g,a])=>`<details${g==='Memulakan isi'?' open':''}><summary>${g}</summary><div class="chips">${a.map(x=>`<button class="chip" data-s="${esc(x)}">${esc(x)}</button>`).join('')}</div></details>`).join('');
+$('pwSide').innerHTML=pwHTML();$('pwBank').innerHTML=pwHTML();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;if($('tulis').hidden)go('tulis');sisip(b.dataset.s)});
+$('pbTab').innerHTML=PB.map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td><td><button class="sm" data-s="${esc(p[0])}">Sisip</button></td></tr>`).join('');
+$('salin').onclick=async()=>{try{await navigator.clipboard.writeText(['Nama: '+$('nama').value,'Kelas: '+$('kelas').value,'Tarikh: '+$('tarikh').value,'',S.tajuk||'',''].join('\n')+ed.value);$('info').textContent='Teks disalin. Tampal ke Google Classroom atau WhatsApp.'}catch(e){ed.select();$('info').textContent='Teks dipilih. Tekan Ctrl+C untuk menyalin.'}};
+$('kosong').onclick=()=>$('cfKosong').classList.add('on');
+$('yaKosong').onclick=()=>{ed.value='';S.draf='';save();upd();$('cfKosong').classList.remove('on')};$('takKosong').onclick=()=>$('cfKosong').classList.remove('on');
+$('keSemak').onclick=()=>{viewModel=false;runSemak(S.draf,false);go('semak')};
+
+/* jam */
+let left=3600,iv=null;const show=()=>$('clock').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+$('tGo').onclick=()=>{if(iv){clearInterval(iv);iv=null;$('tGo').textContent='Sambung'}else{iv=setInterval(()=>{left--;show();if(left<=0){clearInterval(iv);iv=null;$('tGo').textContent='Mula';$('clock').textContent='Masa tamat'}},1000);$('tGo').textContent='Jeda'}};
+$('tRe').onclick=()=>{clearInterval(iv);iv=null;left=+$('mins').value*60;show();$('tGo').textContent='Mula'};$('mins').onchange=$('tRe').onclick;
+
+/* semak */
+const ERR=[
+ [/\bsangat\s+[a-z-]+\s+sekali\b/g,'Kata penguat berganda','Gunakan satu sahaja: "sangat cantik" atau "cantik sekali".'],
+ [/\b(semua|banyak|para|beberapa|segala|pelbagai|ramai|berbagai|segelintir)\s+([a-z]+)-\2\b/g,'Penanda jamak bertindih','Kata bilangan tidak perlu diikuti kata ganda: "semua pelajar", bukan "semua pelajar-pelajar".'],
+ [/\b(adalah merupakan|merupakan adalah|ialah merupakan|merupakan ialah)\b/g,'Kata pemeri bertindih','Pilih satu: "ialah", "adalah" atau "merupakan".'],
+ [/\b(diantara|disamping|dikalangan|dimana|diatas|didalam|disini|disitu|disana|kesana|kesini|keatas|kedalam|diluar)\b/g,'Kata sendi nama dieja rapat','Kata sendi "di" dan "ke" dieja terpisah: "di samping", "dalam kalangan", "ke atas".'],
+ [/\bdi kalangan\b/g,'Frasa kurang tepat','Gunakan "dalam kalangan", bukan "di kalangan".'],
+ [/\b(dan lain-lain lagi|dan sebagainya lagi)\b/g,'Ungkapan lewah','Buang "lagi": cukup "dan lain-lain" atau "dan sebagainya".'],
+ [/\bdari (saya|dia|beliau|ibu|bapa|ayah|guru|kawan|rakan|mereka|kami|kita|kerajaan|pihak|ibu bapa)\b/g,'"Dari" dan "daripada"','Gunakan "daripada" untuk orang, pihak dan sumber; "dari" untuk tempat, arah dan masa.'],
+ [/\bdaripada (rumah|sekolah|kampung|kelas|bandar|pasar|kedai|luar negara)\b/g,'"Dari" dan "daripada"','Gunakan "dari" untuk tempat: "dari rumah", "dari sekolah".'],
+ [/\bkepada (sekolah|rumah|kedai|pasar|kelas|bandar|kampung)\b/g,'"Ke" dan "kepada"','Gunakan "ke" untuk tempat dan "kepada" untuk orang.'],
+ [/\b(telah sudah|sudah telah)\b/g,'Kata bantu bertindih','Pilih satu: "telah" atau "sudah".'],
+ [/\bseperti\b[^.]{0,90}\b(dan lain-lain|dan sebagainya)\b/g,'"Seperti" dengan "dan lain-lain"','Selepas "seperti", tidak perlu "dan lain-lain" kerana "seperti" sudah menunjukkan contoh.']];
+let viewModel=false;
+function analisis(t,T){T=T||tk();const lo=t.toLowerCase(),w=wordsOf(t),ps=paras(t),out={w:w.length,ps,iss:[]};
+ const pw=[...new Set(Object.values(PW).flat().map(x=>x.replace(/,$/,'').toLowerCase()))];
+ out.pw=pw.filter(x=>new RegExp('(^|[^a-z-])'+x.replace(/[-]/g,'\\-')+'([^a-z-]|$)').test(lo));
+ out.pb=PB.filter(p=>lo.includes(p[2])).map(p=>p[0]);
+ const snip=(i,len)=>{const a=Math.max(0,i-35),b=Math.min(t.length,i+len+35);return (a?'…':'')+esc(t.slice(a,i))+'<mark>'+esc(t.slice(i,i+len))+'</mark>'+esc(t.slice(i+len,b))+(b<t.length?'…':'')};
+ const add=(tt,ex,hits)=>{if(hits.length)out.iss.push({tt,ex,hits})};
+ ERR.forEach(([re,tt,ex])=>{const h=[];let m;re.lastIndex=0;while((m=re.exec(lo))&&h.length<5)h.push(snip(m.index,m[0].length));add(tt,ex,h)});
+ let h=[],m,re=/\bdi mana\b/g;while(m=re.exec(lo)){const rest=lo.slice(m.index);if(/^di mana ada kemahuan/.test(rest))continue;const end=rest.search(/[.!?]/);if(end>=0&&rest[end]==='?')continue;h.push(snip(m.index,7))}
+ add('Penggunaan "di mana"','"Di mana" hanya untuk ayat tanya. Untuk menghubungkan ayat, gunakan "yang", "tempat" atau "dengan".',h.slice(0,5));
+ h=[];re=/\bbukan sahaja\b/g;while(m=re.exec(lo)){const nx=lo.slice(m.index,m.index+160).split(/[.!?]/)[0];if(!/\b(malah|bahkan|tetapi|juga)\b/.test(nx))h.push(snip(m.index,12))}
+ add('Pasangan "bukan sahaja"','"Bukan sahaja" mesti berpasangan dengan "malah", "bahkan" atau "tetapi juga".',h.slice(0,5));
+ h=[];re=/[.!?]\s+[a-z]/g;while((m=re.exec(t))&&h.length<5)h.push(snip(m.index,m[0].length));
+ add('Huruf besar','Ayat baharu selepas noktah mesti dimulakan dengan huruf besar.',h);
+ h=[];re=/(^|[.!?]\s+)(kerana)\b/gim;while((m=re.exec(t))&&h.length<5)h.push(snip(m.index+m[1].length,6));
+ add('Ayat bermula dengan "kerana"','Ayat yang bermula dengan "kerana" biasanya tergantung. Gabungkan dengan ayat sebelumnya atau gunakan "Hal ini demikian kerana".',h);
+ h=t.split(/(?<=[.!?])\s+/).filter(s=>wordsOf(s).length>40).slice(0,3).map(s=>'<mark>'+esc(s.slice(0,120))+'…</mark>');
+ add('Ayat terlalu panjang','Ayat melebihi 40 patah perkataan sukar difahami. Pecahkan kepada dua atau tiga ayat.',h);
+ const stop=new Set('yang dengan untuk dalam pada kepada daripada adalah ialah mereka tidak boleh dapat akan juga telah sudah sangat lebih kerana tetapi seperti sebagai antara semua setiap hendaklah perlu kita kami saya negara orang'.split(' '));
+ const cnt={};w.forEach(x=>{x=x.toLowerCase();if(x.length>=5&&!stop.has(x))cnt[x]=(cnt[x]||0)+1});
+ out.rep=Object.entries(cnt).filter(([k,v])=>v>=7).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ const nerr=out.iss.reduce((a,x)=>a+x.hits.length,0),W=out.w,P=ps.length,need=T.p;out.T=T;
+ const pj=W>=T.min&&(!T.max||W<=T.max)?10:(T.lo&&W<=T.lo)||(T.hi&&W>=T.hi)?5:W<T.min?(W>=T.min*.9?7:W>=T.min*.6?4:2):8;
+ const sc={panjang:pj,
+  struktur:need===1?(P===1?10:6):P>=need?10:P===need-1?7:P>=3?4:P?2:0,
+  wacana:Math.min(10,Math.round(10*out.pw.length/T.pw)),
+  kosa:Math.min(10,(out.pb.length>=T.pb?7:out.pb.length?5:2)+(out.rep.length?0:3)),
+  tatabahasa:Math.max(0,10-2*nerr)};
+ if(!W)Object.keys(sc).forEach(k=>sc[k]=0);out.sc=sc;
+ if(T.sh&&W){if(P!==T.p)out.iss.push({tt:'Bilangan perenggan',ex:`Karangan Bahagian A disasarkan 4 perenggan: ${T.nm.join(', ')}. Karangan ini ada ${P} perenggan.`,hits:[]});const last=(ps[P-1]||'').toLowerCase();if(!PB.some(p=>last.includes(p[2])))out.iss.push({tt:'Kesimpulan tanpa peribahasa',ex:'Masukkan sekurang-kurangnya satu peribahasa dalam perenggan kesimpulan.',hits:[esc((ps[P-1]||'').slice(0,140))+'…']})}out.total=Object.values(sc).reduce((a,b)=>a+b,0);return out}
+function runSemak(t,model){viewModel=model;const r=analisis(t,model==='A'?TK.a.A:model?TK.a.B:tk()),T=r.T;$('smkT').textContent=model?'Hasil semakan: karangan contoh':'Hasil semakan: draf saya';$('balik').hidden=!model;
+ if(!r.w){$('hasil').innerHTML='<div class="card"><p>Belum ada teks untuk disemak. Tulis karangan di halaman <b>Tulis</b> dahulu.</p></div>';return}
+ const band=r.total>=42?['Cemerlang','var(--ok)']:r.total>=34?['Kepujian','var(--ink)']:r.total>=25?['Baik','var(--warn)']:['Perlu bimbingan','var(--red)'];
+ const pct=r.total*2,lbl={panjang:'Panjang karangan',struktur:'Struktur perenggan',wacana:'Penanda wacana',kosa:'Kosa kata & peribahasa',tatabahasa:'Tatabahasa & ejaan'};
+ const n=r.ps.length,rec=i=>parRec(T,n,i);
+ $('hasil').innerHTML=`<div class="card score"><div class="ring" style="background:conic-gradient(${band[1]} ${pct}%,var(--line) 0)"><div><span class="big" style="font-size:44px">${r.total}</span><span class="note">daripada 50</span></div></div>
+ <div><h2 style="color:${band[1]};margin-bottom:4px">${band[0]}</h2><p class="note" style="margin-top:0">Dinilai sebagai ${T.x}, ${T.n} (${rng(T)} patah perkataan)<br>${r.w} patah perkataan · ${n} perenggan · ${r.pw.length} penanda wacana · ${r.pb.length} peribahasa</p>
+ ${Object.entries(r.sc).map(([k,v])=>`<div class="rb"><span>${lbl[k]}</span><span class="bar"><i style="width:${v*10}%"></i></span><span>${v} / 10</span></div>`).join('')}</div></div>
+ <div class="grid2" style="margin-top:18px"><div><h2>Perkara untuk dibaiki (${r.iss.length})</h2>${r.iss.length?r.iss.map(x=>`<div class="iss"><b>${x.tt}</b><p>${x.ex}</p>${x.hits.map(s=>`<q>${s}</q>`).join('')}</div>`).join(''):'<div class="card"><p class="good msg" style="margin:0">Tiada kesalahan lazim dikesan. Syabas!</p></div>'}
+ ${r.rep.length?`<div class="iss"><b>Perkataan berulang</b><p>Cuba gunakan sinonim untuk: ${r.rep.map(([k,v])=>`<mark>${esc(k)}</mark> (${v} kali)`).join(', ')}</p></div>`:''}</div>
+ <div class="side"><div class="card"><h3>Panjang setiap perenggan</h3><table><thead><tr><th>Perenggan</th><th>Patah perkataan</th><th>Anggaran</th><th>Status</th></tr></thead><tbody>${r.ps.map((p,i)=>{const c=wordsOf(p).length,[a,b,nm]=rec(i);return `<tr><td>${i+1}. ${nm}</td><td class="n">${c}</td><td class="n">${a}–${b}</td><td class="${c<a||c>b?'bad':'good'}">${c<a?'Pendek':c>b?'Panjang':'Sesuai'}</td></tr>`}).join('')}</tbody></table></div>
+ <div class="card"><h3>Penanda wacana digunakan</h3><div class="chips">${r.pw.length?r.pw.map(x=>`<span class="chip">${esc(x)}</span>`).join(''):'<span class="note">Belum ada. Gunakan bank penanda wacana.</span>'}</div>
+ <h3 style="margin-top:14px">Peribahasa dikesan</h3><div class="chips">${r.pb.length?r.pb.map(x=>`<span class="chip">${esc(x)}</span>`).join(''):'<span class="note">Belum ada. Sisipkan dari Bank bahasa.</span>'}</div></div></div></div>
+ <p class="note" style="margin-top:18px">Skor ini ialah petunjuk latihan berdasarkan semakan automatik (panjang, struktur, penanda wacana, peribahasa dan kesalahan lazim). Isi, kematangan idea dan gaya bahasa tetap dinilai oleh guru.</p>`;liputan(model,t)}
+$('balik').onclick=()=>runSemak(S.draf,false);
+
+/* contoh */
+$('essay').innerHTML=ESSAY.map(([l,p])=>`<p><span class="lab">${l}</span>${esc(p)}</p>`).join('');
+$('anaContoh').onclick=()=>{runSemak(ESSAY.map(x=>x[1]).join('\n\n'),true);go('semak')};
+
+/* bank soalan Bahagian A */
+const IC={book:'<path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14"/>',brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h1V4zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3h-1V4z"/>',heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.6.3 4.4 2.2 5 5.4"/>',laptop:'<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/>',phone:'<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/>',music:'<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>',shield:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',call:'<path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/>',recycle:'<path d="M7 19H4l3.5-6M17 19h3l-3.5-6M12 4l2 3.5M9.5 7.5L12 4M8 13l-2-3.5h5M16 13l2-3.5h-5M9 19h6"/>',home:'<path d="M3 11l9-7 9 7M5 10v10h14V10"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M14.5 9a3 3 0 0 0-5 1c0 3 5 1.5 5 4.5a3 3 0 0 1-5 1M12 6v2M12 16v2"/>',run:'<circle cx="14" cy="4.5" r="2"/><path d="M6 21l4-6 3 2v4M8 10l3-3 4 1 2 3 3 1M11 7l-1 5"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',shop:'<path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM9 20v-6h6v6"/>',cart:'<path d="M3 4h2l2.5 11h10L20 7H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',tools:'<path d="M14 6l4-2 2 2-2 4-4-4zM14 6l-9 9 4 4 9-9M5 15l-2 4 2 2 4-2"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',pen:'<path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',fish:'<path d="M3 12c3-5 10-6 14-2l4-3v10l-4-3c-4 4-11 3-14-2z"/><circle cx="8" cy="11" r=".8"/>',drop:'<path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z"/>',school:'<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2.5 9 2.5 12 0v-5"/>'};
+const ic=(k,s=40)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]||''}</svg>`;
+const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/==(.+?)==/g,'<mark class="hq">$1</mark>');
+const QA=[
+{id:'membaca',tema:'Kepentingan budaya membaca',fmt:'Pendapat',j:'fakta',tajuk:'Kepentingan-kepentingan budaya membaca',
+ ari:['Maklumat dan grafik di bawah berkaitan dengan budaya membaca. Huraikan pendapat anda tentang **kepentingan-kepentingan budaya membaca**.'],
+ b:[{k:'poster',nm:'Poster',bg:'linear-gradient(160deg,#ffd23f,#f5a300)',ink:'#1a2a6c',i:'book',t:['BANGSA MEMBACA','BANGSA BERJAYA'],s:'Membaca jambatan menuju kejayaan',kw:['berjaya','kejayaan','cemerlang','bangsa']},
+  {k:'poster',nm:'Poster',bg:'linear-gradient(160deg,#1fa392,#0d6b74)',ink:'#fff',i:'brain',t:['Budaya MEMBACA','Membuka MINDA'],s:'Kempen Budaya Membaca',kw:['minda','berfikir','kritis','kreatif','pemikiran']},
+  {k:'petikan',nm:'Petikan',t:'Dalam meniti era globalisasi ini, amalan membaca dalam kalangan masyarakat, terutamanya generasi muda, semakin pudar. Kajian menunjukkan purata pembacaan rakyat Malaysia masih rendah walaupun pelbagai inisiatif seperti program galakan membaca di sekolah dan pesta buku telah dianjurkan. Sedarlah bahawa ==amalan membaca dapat mengisi masa lapang dengan bermanfaat==.',src:'Diolah daripada rencana tentang kebaikan amalan membaca',kw:['masa lapang','manfaat','bermanfaat','faedah']}],
+ isi:['Isi 1 (Bahan 1): Membaca membawa kejayaan diri dan kemajuan bangsa','Isi 2 (Bahan 2): Membaca membuka minda dan meluaskan pemikiran','Isi 3 (Bahan 3): Membaca mengisi masa lapang dengan aktiviti yang bermanfaat']},
+{id:'tvet',tema:'Kepentingan pendidikan TVET',fmt:'Pendapat',j:'fakta',tajuk:'Kepentingan pendidikan TVET kepada pelajar',
+ ari:['Maklumat dan grafik di bawah berkaitan dengan pendidikan teknikal dan vokasional (TVET). Huraikan pendapat anda tentang **kepentingan pendidikan TVET kepada pelajar**.'],
+ b:[{k:'poster',nm:'Poster',bg:'linear-gradient(160deg,#0b5fa5,#123a7a)',ink:'#fff',i:'tools',t:['TVET','PILIHAN UTAMA'],s:'Kemahiran hari ini, kerjaya masa depan',kw:['kerjaya','pekerjaan','peluang','masa depan']},
+  {k:'iklan',nm:'Iklan',c:'#d62828',i:'tools',h:'JAWATAN KOSONG',sub:'Syarikat Industri Pantai Timur Sdn. Bhd.',li:['Juruteknik Elektrik','Mekanik Automotif','Chef dan Pembantu Dapur','Kelayakan: SVM / SKM Tahap 3'],g:'Gaji RM2,500 ke atas',kw:['gaji','industri','permintaan','juruteknik','mekanik','majikan']},
+  {k:'petikan',nm:'Petikan',t:'Pelajar TVET menghabiskan sebahagian besar masa pembelajaran di bengkel dan makmal. ==Pembelajaran secara amali menjadikan mereka lebih mahir dan yakin== apabila menjalani latihan industri dan memasuki alam pekerjaan.',src:'Rekaan untuk tujuan latihan',kw:['amali','mahir','yakin','bengkel','latihan industri','kemahiran']}],
+ isi:['Isi 1 (Bahan 1): Membuka peluang kerjaya yang luas pada masa hadapan','Isi 2 (Bahan 2): Permintaan industri yang tinggi dengan gaji yang lumayan','Isi 3 (Bahan 3): Pembelajaran secara amali menjadikan pelajar mahir dan yakin']},
+{id:'tmk',tema:'Teknologi maklumat dan komunikasi',fmt:'Pendapat',j:'fakta',tajuk:'Kebaikan-kebaikan teknologi maklumat dan komunikasi',
+ ari:['Maklumat dan grafik di bawah berkaitan dengan teknologi maklumat dan komunikasi. Huraikan pendapat anda tentang **kebaikan-kebaikan teknologi maklumat dan komunikasi**.'],
+ b:[{k:'hub',nm:'Bahan 1',t:'TEKNOLOGI MAKLUMAT DAN KOMUNIKASI',li:['Sistem bagi memudahkan manusia memenuhi keperluan','Data disimpan secara tersusun','Proses saling menghantar dan menerima maklumat'],kw:['sistem','data','tersusun','menghantar','menerima maklumat','keperluan']},
+  {k:'labels',nm:'Bahan 2',i:'laptop',li:['Meningkatkan pengetahuan','Memudahkan komunikasi','Menambah pendapatan'],kw:['pengetahuan','komunikasi','pendapatan']},
+  {k:'icons',nm:'Bahan 3',c:'Pelbagai aplikasi di hujung jari',li:['chat','mail','video','music','globe','users','call','star'],kw:['aplikasi','media sosial','telefon pintar','hujung jari','dalam talian']}],
+ isi:['Pengenalan (Bahan 1): TMK ialah sistem yang memudahkan manusia menyimpan, menghantar dan menerima maklumat','Isi 1 (Bahan 2): Meningkatkan pengetahuan, kerana maklumat mudah dicari','Isi 2 (Bahan 2 dan 3): Memudahkan komunikasi melalui pelbagai aplikasi','Isi 3 (Bahan 2): Menambah pendapatan melalui perniagaan dalam talian']},
+{id:'kitar',tema:'Menggalakkan amalan kitar semula',fmt:'Pendapat',j:'fakta',tajuk:'Cara-cara menggalakkan amalan kitar semula',
+ ari:['Maklumat dan grafik di bawah berkaitan dengan amalan kitar semula. Huraikan pendapat anda tentang **cara-cara menggalakkan amalan kitar semula dalam kalangan masyarakat**.'],
+ b:[{k:'poster',nm:'Poster',bg:'linear-gradient(160deg,#5cc16b,#1d7a4c)',ink:'#fff',i:'home',t:['ASINGKAN SISA','DARI RUMAH'],s:'Langkah kecil, kesan besar',kw:['asing','rumah','isi rumah','sisa']},
+  {k:'tong',nm:'Gambar',kw:['tong','biru','coklat','oren','kemudahan']},
+  {k:'petikan',nm:'Petikan',t:'Sebuah sekolah di Terengganu memperkenalkan program tukar barang kitar semula dengan mata ganjaran. Murid yang membawa kertas, botol plastik dan tin aluminium akan mengumpul mata yang boleh ditukar dengan alat tulis. ==Ganjaran seperti ini terbukti mendorong murid dan ibu bapa untuk mengitar semula==.',src:'Rekaan untuk tujuan latihan',kw:['ganjaran','insentif','mata','hadiah','galakan']}],
+ isi:['Isi 1 (Bahan 1): Mendidik setiap isi rumah mengasingkan sisa sejak dari rumah','Isi 2 (Bahan 2): Menyediakan tong kitar semula mengikut warna di tempat strategik','Isi 3 (Bahan 3): Memberikan ganjaran atau insentif kepada yang mengitar semula']},
+{id:'scam',tema:'Mengelakkan penipuan dalam talian',fmt:'Pendapat',j:'fakta',tajuk:'Langkah-langkah mengelakkan penipuan dalam talian',
+ ari:['Maklumat dan grafik di bawah berkaitan dengan penipuan dalam talian. Huraikan pendapat anda tentang **langkah-langkah mengelakkan diri daripada menjadi mangsa penipuan dalam talian**.'],
+ b:[{k:'poster',nm:'Poster',bg:'linear-gradient(160deg,#2b2d6e,#5b2a86)',ink:'#fff',i:'lock',t:['JANGAN KONGSI','KOD OTP!'],s:'Rahsiakan kata laluan dan maklumat bank anda',kw:['otp','kata laluan','rahsia','maklumat peribadi','perbankan']},
+  {k:'akhbar',nm:'Keratan akhbar',h:'Remaja rugi RM800, beli telefon murah di media sosial',t:'Seorang remaja kerugian RM800 selepas membuat bayaran kepada penjual di sebuah akaun media sosial. ==Pihak polis menasihati orang ramai supaya menyemak latar belakang penjual dan membeli di platform yang sah==.',kw:['semak','penjual','platform','sah','ulasan']},
+  {k:'poster',nm:'Poster',bg:'linear-gradient(160deg,#ff8a3d,#d62828)',ink:'#fff',i:'call',t:['TERTIPU?','LAPOR SEGERA'],s:'Hubungi bank dan pihak berkuasa dengan segera',kw:['lapor','polis','pihak berkuasa','bank']}],
+ isi:['Isi 1 (Bahan 1): Merahsiakan kod OTP, kata laluan dan maklumat perbankan','Isi 2 (Bahan 2): Menyemak latar belakang penjual dan membeli di platform yang sah','Isi 3 (Bahan 3): Melaporkan segera kepada bank dan pihak berkuasa jika ditipu']},
+{id:'sukan',tema:'Kebaikan bersukan',fmt:'Pendapat',j:'fakta',tajuk:'Kebaikan bersukan dalam kalangan remaja',
+ ari:['Maklumat dan grafik di bawah berkaitan dengan aktiviti sukan. Huraikan pendapat anda tentang **kebaikan bersukan dalam kalangan remaja**.'],
+ b:[{k:'poster',nm:'Poster',bg:'linear-gradient(160deg,#00a6d6,#1b4fd1)',ink:'#fff',i:'run',t:['BADAN CERGAS','MINDA CERDAS'],s:'Bersenam 60 minit sehari',kw:['cergas','sihat','kesihatan','penyakit','tubuh badan']},
+  {k:'labels',nm:'Gambar',i:'users',li:['Semangat berpasukan','Bekerjasama mencapai matlamat','Mengeratkan perpaduan'],kw:['berpasukan','kerjasama','perpaduan','silaturahim']},
+  {k:'petikan',nm:'Petikan',t:'Ramai atlet negara bermula dengan menyertai sukan di peringkat sekolah. Bakat yang digilap sejak muda membuka peluang kepada mereka untuk mewakili negeri dan negara. ==Kejayaan atlet di pentas antarabangsa turut mengharumkan nama negara==.',src:'Rekaan untuk tujuan latihan',kw:['harum','nama negara','atlet','antarabangsa','bakat','kerjaya']}],
+ isi:['Isi 1 (Bahan 1): Menyihatkan tubuh badan dan mencerdaskan minda','Isi 2 (Bahan 2): Memupuk semangat berpasukan dan perpaduan','Isi 3 (Bahan 3): Menggilap bakat dan mengharumkan nama negara']},
+{id:'usahawan',tema:'Keusahawanan dalam kalangan belia',fmt:'Pendapat',j:'fakta',tajuk:'Kepentingan keusahawanan dalam kalangan belia',
+ ari:['Maklumat dan grafik di bawah berkaitan dengan keusahawanan. Huraikan pendapat anda tentang **kepentingan keusahawanan dalam kalangan belia**.'],
+ b:[{k:'poster',nm:'Poster',bg:'linear-gradient(160deg,#ffcf33,#ff8a00)',ink:'#3a1c00',i:'coin',t:['JADILAH','USAHAWAN MUDA'],s:'Cipta pekerjaan, bukan sekadar mencari pekerjaan',kw:['pendapatan','pengangguran','peluang pekerjaan','cipta pekerjaan']},
+  {k:'labels',nm:'Infografik',i:'cart',li:['Jualan dalam talian','Pasaran tanpa sempadan','Modal permulaan yang rendah'],kw:['dalam talian','digital','pasaran','modal']},
+  {k:'petikan',nm:'Petikan',t:'Pelajar kolej vokasional dilatih dengan kemahiran teknikal seperti pembuatan roti, jahitan, automotif dan elektrik. ==Kemahiran vokasional ini boleh menjadi modal untuk membuka perniagaan sendiri== selepas tamat pengajian.',src:'Rekaan untuk tujuan latihan',kw:['kemahiran','vokasional','tvet','kolej vokasional']}],
+ isi:['Isi 1 (Bahan 1): Menjana pendapatan sendiri dan mengurangkan pengangguran','Isi 2 (Bahan 2): Membuka peluang perniagaan digital dengan modal yang rendah','Isi 3 (Bahan 3): Memanfaatkan kemahiran vokasional sebagai modal perniagaan']},
+{id:'bahasa',tema:'Memartabatkan bahasa Melayu',fmt:'Pendapat',j:'fakta',tajuk:'Usaha-usaha memartabatkan bahasa Melayu',
+ ari:['Maklumat dan grafik di bawah berkaitan dengan bahasa Melayu. Huraikan pendapat anda tentang **usaha-usaha memartabatkan bahasa Melayu**.'],
+ b:[{k:'poster',nm:'Poster',bg:'linear-gradient(160deg,#c81e74,#6c2bd9)',ink:'#fff',i:'flag',t:['BULAN BAHASA','KEBANGSAAN'],s:'Bahasa Jiwa Bangsa',kw:['bulan bahasa','kempen','program','sambutan']},
+  {k:'labels',nm:'Gambar',i:'mic',li:['Pertandingan pidato','Deklamasi sajak','Pertandingan menulis esei'],kw:['pidato','sajak','pertandingan','esei','pertandingan']},
+  {k:'petikan',nm:'Petikan',t:'Papan tanda, iklan dan media sosial menjadi tatapan masyarakat setiap hari. Malangnya, masih terdapat penggunaan bahasa rojak dan ejaan yang salah. ==Penggunaan bahasa Melayu yang betul dalam media dan papan iklan perlu dipantau==.',src:'Rekaan untuk tujuan latihan',kw:['media','papan iklan','papan tanda','bahasa rojak','pantau','betul']}],
+ isi:['Isi 1 (Bahan 1): Menganjurkan kempen dan program seperti Bulan Bahasa Kebangsaan','Isi 2 (Bahan 2): Mengadakan pertandingan pidato, sajak dan penulisan','Isi 3 (Bahan 3): Memantau penggunaan bahasa Melayu yang betul dalam media dan papan iklan']},
+{id:'gajet',tema:'Kesan penggunaan gajet berlebihan',fmt:'Pendapat',j:'fakta',tajuk:'Kesan-kesan penggunaan gajet secara berlebihan dalam kalangan remaja',
+ ari:['Maklumat dan grafik di bawah berkaitan dengan penggunaan gajet. Huraikan pendapat anda tentang **kesan-kesan penggunaan gajet secara berlebihan dalam kalangan remaja**.'],
+ b:[{k:'poster',nm:'Poster',bg:'linear-gradient(160deg,#ff5f6d,#b3123f)',ink:'#fff',i:'eye',t:['TERLALU LAMA','DI SKRIN?'],s:'Mata letih, tidur terganggu, badan kurang aktif',kw:['mata','kesihatan','tidur','obesiti','postur','penglihatan']},
+  {k:'labels',nm:'Gambar',i:'users',li:['Jarang berbual dengan keluarga','Leka dengan telefon di meja makan','Hubungan kekeluargaan semakin renggang'],kw:['keluarga','renggang','berbual','hubungan','komunikasi']},
+  {k:'petikan',nm:'Petikan',t:'Sesetengah remaja sanggup berjaga hingga lewat malam kerana bermain permainan dalam talian. Akibatnya, mereka mengantuk di dalam kelas dan sukar memberikan tumpuan. ==Ketagihan gajet boleh menyebabkan prestasi akademik merosot==.',src:'Rekaan untuk tujuan latihan',kw:['prestasi','akademik','pelajaran','tumpuan','merosot','keputusan']}],
+ isi:['Isi 1 (Bahan 1): Menjejaskan kesihatan seperti mata letih, kurang tidur dan kurang aktif','Isi 2 (Bahan 2): Hubungan kekeluargaan menjadi renggang','Isi 3 (Bahan 3): Prestasi akademik merosot akibat ketagihan gajet']},
+{id:'sungai',tema:'Kesan pencemaran sungai',fmt:'Pendapat',j:'fakta',tajuk:'Kesan-kesan pencemaran sungai',
+ ari:['Maklumat dan grafik di bawah berkaitan dengan pencemaran sungai. Huraikan pendapat anda tentang **kesan-kesan pencemaran sungai**.'],
+ b:[{k:'poster',nm:'Poster',bg:'linear-gradient(160deg,#3a7d44,#1c3d2a)',ink:'#fff',i:'fish',t:['SUNGAI TERCEMAR','HIDUPAN TERANCAM'],s:'Ikan mati, ekosistem musnah',kw:['ikan','hidupan akuatik','ekosistem','pupus','mati','flora','fauna']},
+  {k:'akhbar',nm:'Keratan akhbar',h:'Bekalan air terputus, loji ditutup akibat sungai tercemar',t:'Lebih 50,000 pengguna terjejas apabila loji rawatan air terpaksa ditutup sementara. ==Pencemaran sungai oleh sisa kilang menyebabkan bekalan air bersih terputus== selama tiga hari.',kw:['bekalan air','air bersih','loji','terputus','pengguna']},
+  {k:'labels',nm:'Infografik',i:'drop',li:['Penyakit kulit','Cirit-birit dan taun','Keracunan akibat bahan kimia'],kw:['penyakit','kulit','taun','cirit-birit','keracunan','kesihatan']}],
+ isi:['Isi 1 (Bahan 1): Hidupan akuatik mati dan ekosistem sungai musnah','Isi 2 (Bahan 2): Bekalan air bersih terganggu dan menyusahkan pengguna','Isi 3 (Bahan 3): Menjejaskan kesihatan penduduk seperti penyakit kulit dan taun']}
+];
+function bahanHTML(x,i){const head=`<div class="qb-h">Bahan ${i+1}${x.nm&&!/^Bahan/.test(x.nm)?' · '+x.nm:''}</div>`;
+ if(x.k==='poster')return `<div class="qb">${head}<div class="pst" style="background:${x.bg};color:${x.ink}">${ic(x.i,54)}${x.t.map((l,j)=>`<div class="pl${j}">${esc(l)}</div>`).join('')}<small>${esc(x.s)}</small></div></div>`;
+ if(x.k==='petikan')return `<div class="qb">${head}<p class="pk">${fmt(x.t)}</p>${x.src?`<p class="ps">${esc(x.src)}</p>`:''}</div>`;
+ if(x.k==='akhbar')return `<div class="qb news">${head}<div class="np">AKHBAR HARIAN · RENCANA SEMASA</div><h4>${esc(x.h)}</h4><p class="pk">${fmt(x.t)}</p></div>`;
+ if(x.k==='iklan')return `<div class="qb">${head}<div class="ikl" style="--c:${x.c}"><div class="ih">${ic(x.i,30)}<div><b>${esc(x.h)}</b><span>${esc(x.sub)}</span></div></div><ul>${x.li.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="ig">${esc(x.g)}</div></div></div>`;
+ if(x.k==='hub')return `<div class="qb wide">${head}<div class="hub"><div class="ht">${esc(x.t)}</div><div class="hl">${x.li.map(t=>`<div>${esc(t)}</div>`).join('')}</div></div></div>`;
+ if(x.k==='labels')return `<div class="qb">${head}<div class="lbl"><div class="lic">${ic(x.i,64)}</div><div class="lli">${x.li.map(t=>`<div>${esc(t)}</div>`).join('')}</div></div></div>`;
+ if(x.k==='icons')return `<div class="qb">${head}<div class="icn"><div class="ph">${ic('phone',70)}</div>${x.li.map((k,j)=>`<span style="--a:${j*360/x.li.length}deg">${ic(k,22)}</span>`).join('')}</div><p class="ps" style="text-align:center">${esc(x.c)}</p></div>`;
+ if(x.k==='tong')return `<div class="qb">${head}<div class="tong">${[['#1f6fd1','Kertas'],['#8a5a2b','Kaca'],['#f08a24','Plastik dan logam']].map(([c,t])=>`<div><svg viewBox="0 0 60 80" width="58" height="76" aria-hidden="true"><rect x="8" y="16" width="44" height="60" rx="5" fill="${c}"/><rect x="4" y="8" width="52" height="10" rx="3" fill="${c}" opacity=".8"/><path d="M22 34l8-6 8 6M30 28v22M20 58h20" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg><b>${t}</b></div>`).join('')}</div><p class="ps" style="text-align:center">Tong kitar semula disediakan di kawasan perumahan</p></div>`;
+ if(x.k==='aturcara')return `<div class="qb">${head}<div class="atc"><b>ATUR CARA MAJLIS</b>${x.li.map(([a,b])=>`<div><span>${esc(a)}</span>${esc(b)}</div>`).join('')}</div></div>`;return ''}
+function soalanHTML(q){return `<div class="qpaper"><div class="qhead"><span>Latihan SPM · Bahasa Melayu Kertas 1</span><span>1103/1</span></div>
+ <div class="qtitle">BAHAGIAN A</div><div class="qmark">[30 markah]</div><p class="qins"><i>Soalan ini <b>mesti</b> dijawab.</i></p>
+ ${q.ari.map(a=>`<p class="qins"><i>${fmt(a)}</i></p>`).join('')}${q.ari.length<2?'<p class="qins"><i>Panjangnya huraian anda hendaklah <b>antara 150 hingga 200 patah perkataan</b>.</i></p>':''}
+ <div class="qgrid">${q.b.map(bahanHTML).join('')}</div><p class="qsrc">Bahan rangsangan diolah dan direka untuk tujuan latihan.</p></div>`}
+function renderQA(){const q=QA.find(x=>x.id===$('qsel').value)||QA[0];$('qview').innerHTML=soalanHTML(q);
+ $('qisi').innerHTML=`<p style="margin:10px 0 4px"><b>Struktur 4 perenggan (150–200 patah perkataan):</b></p><ol class="steps"><li><b>Pendahuluan</b> (30–40 patah perkataan): pernyataan umum tentang tema soalan</li><li><b>Isi 1</b> (45–60 patah perkataan): isi, huraian, contoh</li><li><b>Isi 2</b> (45–60 patah perkataan): isi, huraian, contoh</li><li><b>Kesimpulan</b> (30–40 patah perkataan): rumusan dan sekurang-kurangnya satu <b>peribahasa</b></li></ol>
+ <p style="margin:10px 0 4px"><b>Isi daripada bahan rangsangan:</b></p><ul class="steps">${q.isi.map(t=>`<li>${esc(t.replace(/^(?:Isi \d|Pengenalan) \((Bahan [^)]+)\)/,'$1'))}</li>`).join('')}</ul>
+ <p class="note" style="margin:6px 0 0">Ketiga-tiga bahan mesti disentuh. Bahan ketiga boleh disentuh dalam pendahuluan atau dijadikan contoh dalam perenggan isi.</p>`}
+function showQ(){const q=QA.find(x=>x.id===S.soalan),qb=typeof QB!=='undefined'&&QB.find(x=>x.id===S.soalan);$('qbox').hidden=!(q||qb);if(q)$('qboxv').innerHTML=soalanHTML(q);else if(qb)$('qboxv').innerHTML=`<div class="qpaper"><div class="qtitle">BAHAGIAN B</div><div class="qmark">[70 markah]</div><p class="qins"><i>Tulis sebuah karangan yang panjangnya <b>antara 350 hingga 500 patah perkataan</b>.</i></p>${qbItem(qb)}</div>`}
+$('qsel').innerHTML=QA.map((q,i)=>`<option value="${q.id}">Soalan ${i+1}: ${esc(q.tema)}</option>`).join('');
+if(!QA.some(q=>q.id===S.soalan)&&!['b1-1','b1-2','b1-3','b1-4','b2-1','b2-2','b2-3','b2-4'].includes(S.soalan))S.soalan='';
+$('qsel').value=S.soalan||QA[0].id;
+$('qsel').onchange=()=>{renderQA();if(!$('qans').hidden)renderMA()};
+$('qguna').onclick=()=>{const q=QA.find(x=>x.id===$('qsel').value);S.soalan=q.id;S.tajuk=q.tajuk;S.b='A';S.j=q.j;save();renderR();upd();showQ();go('tulis');toMain();$('info').textContent='Soalan Bahagian A dipilih. Pastikan anda menyentuh semua bahan rangsangan.'};
+$('qtutup').onclick=()=>{S.soalan='';save();showQ()};
+function liputan(model,txt){if(model===true||(!model&&!S.soalan))return;const q=QA.find(x=>x.id===(model==='A'?$('qsel').value:S.soalan));if(!q)return;const lo=(model==='A'?txt:S.draf).toLowerCase();
+ const r=q.b.map(x=>[x.nm,x.kw.some(k=>lo.includes(k))]),ok=r.every(x=>x[1]);
+ $('hasil').insertAdjacentHTML('afterbegin',`<div class="card" style="margin-bottom:18px;border-left:5px solid ${ok?'var(--ok)':'var(--warn)'}"><h3>Liputan bahan rangsangan: ${esc(q.tema)}</h3>
+ <div class="chips">${r.map(x=>`<span class="chip" style="border-color:${x[1]?'var(--ok)':'var(--warn)'}">${x[1]?'✓':'✗'} ${esc(x[0])}</span>`).join('')}</div>
+ <p class="note" style="margin-bottom:0">${ok?'Semua bahan telah disentuh. Bagus!':'Ada bahan yang belum disentuh. Skema: jika calon tidak menyentuh semua bahan, markah maksimum ialah peringkat Kepujian.'}</p></div>`)}
+renderQA();
+try{$('stA').textContent=QA.length;$('stP').textContent=PB.length}catch(e){}
+/* jawapan contoh Bahagian A */
+const MA={
+membaca:['Membaca merupakan jambatan ilmu yang menghubungkan manusia dengan dunia luar. Dewasa ini, [[3:amalan membaca bukan sahaja dapat mengisi masa lapang dengan bermanfaat]], malah membawa pelbagai kebaikan kepada diri dan negara. Persoalannya, apakah kepentingan budaya membaca?',
+'Pertama sekali, [[1:budaya membaca membantu seseorang mencapai kejayaan dalam hidup]]. Hal ini demikian kerana pembaca tegar memiliki ilmu pengetahuan yang luas dalam pelbagai bidang. Sebagai contoh, pelajar yang gemar membaca bahan rujukan tambahan lebih mudah menjawab soalan peperiksaan dengan cemerlang. Jelaslah bahawa bangsa yang membaca ialah bangsa yang berjaya.',
+'Selain itu, [[2:amalan membaca dapat membuka minda]] seseorang. Melalui pembacaan, kita didedahkan kepada pelbagai idea dan pandangan baharu. Contohnya, membaca akhbar dan majalah ilmiah membolehkan pelajar berfikir secara kritis dan kreatif ketika membincangkan sesuatu isu semasa. Tuntasnya, minda yang terbuka akan melahirkan generasi yang matang.',
+'Kesimpulannya, budaya membaca membawa kejayaan, membuka minda dan mengisi masa lapang dengan aktiviti yang berfaedah. Ibu bapa perlu memupuk minat membaca dalam diri anak-anak sejak kecil kerana melentur buluh biarlah dari rebungnya. Masyarakat juga haruslah menjadikan membaca sebagai amalan harian.'],
+tvet:['Pendidikan teknikal dan vokasional atau TVET kini semakin mendapat tempat dalam kalangan pelajar di negara kita. Kerajaan juga giat memperkasakan TVET melalui kolej vokasional dan institut kemahiran. Persoalannya, apakah kepentingan pendidikan TVET kepada pelajar?',
+'Pertama sekali, [[1:pendidikan TVET membuka peluang kerjaya yang luas]] kepada pelajar. Hal ini demikian kerana sektor industri sentiasa memerlukan tenaga kerja mahir. Sebagai contoh, [[2:syarikat industri menawarkan jawatan juruteknik elektrik, mekanik automotif dan chef kepada lepasan SVM dengan gaji RM2,500 ke atas]]. Tuntasnya, graduan TVET tidak perlu bimbang tentang masa depan mereka.',
+'Selain itu, [[3:pembelajaran secara amali menjadikan pelajar lebih mahir dan yakin]]. Pelajar TVET menghabiskan banyak masa di bengkel dan makmal untuk mempraktikkan ilmu yang dipelajari. Oleh itu, mereka lebih bersedia ketika menjalani latihan industri dan memasuki alam pekerjaan. Contohnya, pelajar jurusan automotif mampu membaiki enjin kenderaan dengan cekap sejurus tamat pengajian.',
+'Kesimpulannya, pendidikan TVET menjanjikan kerjaya yang cerah dan melahirkan tenaga kerja yang mahir. Pelajar hendaklah tekun menimba kemahiran kerana rajin dan usaha tangga kejayaan. Ibu bapa pula perlu menyokong minat anak-anak terhadap bidang ini.'],
+tmk:['[[1:Teknologi maklumat dan komunikasi (TMK) ialah sistem yang memudahkan manusia menyimpan data secara tersusun serta menghantar dan menerima maklumat]]. Dalam era digital ini, TMK telah menjadi sebahagian daripada kehidupan seharian masyarakat. Kehidupan tanpa TMK sukar dibayangkan pada hari ini. Persoalannya, apakah kebaikan-kebaikan TMK?',
+'Pertama sekali, [[2:TMK dapat meningkatkan pengetahuan]] seseorang. Hal ini dikatakan demikian kerana pelbagai maklumat boleh dicari dengan pantas melalui Internet. Sebagai contoh, pelajar boleh menonton video pembelajaran dan membaca bahan rujukan dalam talian untuk memahami topik yang sukar. Tuntasnya, ilmu kini berada di hujung jari sahaja.',
+'Selain itu, [[2:TMK memudahkan komunikasi]] antara manusia tanpa mengira jarak. Contohnya, [[3:pelbagai aplikasi di telefon pintar seperti aplikasi pesanan, e-mel dan panggilan video]] membolehkan kita berhubung dengan keluarga dan rakan pada bila-bila masa. Malah, TMK juga membuka peluang untuk menambah pendapatan melalui perniagaan dalam talian.',
+'Kesimpulannya, TMK membawa banyak kebaikan seperti menambah ilmu dan memudahkan komunikasi. Masyarakat perlu celik TMK supaya tidak menjadi seperti katak di bawah tempurung. Namun begitu, kita haruslah menggunakan teknologi ini dengan bijak dan beretika.'],
+kitar:['Amalan kitar semula merupakan langkah penting untuk mengurangkan jumlah sisa yang dihantar ke tapak pelupusan. Malangnya, kesedaran masyarakat tentang amalan ini masih rendah. Oleh itu, pelbagai cara perlu dilaksanakan untuk menggalakkan amalan kitar semula dalam kalangan masyarakat.',
+'Pertama sekali, [[1:setiap isi rumah perlu dididik untuk mengasingkan sisa sejak dari rumah]]. Ibu bapa boleh mengajar anak-anak mengasingkan kertas, plastik dan kaca sebelum dibuang. Sebagai contoh, [[3:pemberian ganjaran seperti mata yang boleh ditukar dengan hadiah]] dapat mendorong murid dan ibu bapa mengitar semula dengan lebih bersemangat.',
+'Selain itu, pihak berkuasa tempatan hendaklah [[2:menyediakan tong kitar semula mengikut warna]] di kawasan perumahan. Tong biru untuk kertas, tong coklat untuk kaca dan tong oren untuk plastik serta logam. Kemudahan yang mencukupi akan memudahkan orang ramai mengitar semula. Contohnya, tong kitar semula yang diletakkan berhampiran pasar raya dan sekolah sering digunakan oleh orang ramai.',
+'Kesimpulannya, amalan kitar semula dapat digalakkan melalui pendidikan di rumah, kemudahan tong dan pemberian ganjaran. Semua pihak perlu bekerjasama kerana bersatu teguh, bercerai roboh. Kelestarian alam sekitar juga dapat dipelihara untuk generasi akan datang.'],
+scam:['Penipuan dalam talian semakin berleluasa seiring dengan perkembangan teknologi. [[2:Baru-baru ini, seorang remaja kerugian RM800 selepas membeli telefon pintar yang murah melalui sebuah akaun media sosial]]. Oleh itu, masyarakat perlu mengambil langkah yang sewajarnya untuk mengelakkan diri daripada menjadi mangsa.',
+'Pertama sekali, kita hendaklah [[1:merahsiakan kod OTP, kata laluan dan maklumat perbankan]]. Hal ini demikian kerana penipu sering menyamar sebagai pegawai bank untuk mendapatkan maklumat tersebut. Sebagai contoh, jangan sesekali berkongsi kod OTP walaupun diminta melalui panggilan telefon. Kita juga perlu menyemak latar belakang penjual dan membeli di platform yang sah.',
+'Selain itu, mangsa penipuan haruslah [[3:melaporkan kejadian dengan segera kepada bank dan pihak berkuasa]]. Laporan yang dibuat dengan cepat membolehkan akaun penipu dibekukan sebelum wang dipindahkan. Tindakan ini juga dapat membantu pihak polis menjejaki sindiket penipuan. Contohnya, mangsa boleh menghubungi bank dengan segera untuk menyekat transaksi yang mencurigakan.',
+'Kesimpulannya, masyarakat perlu berwaspada dan bijak ketika berurusan dalam talian. Ingatlah, sediakan payung sebelum hujan agar tidak menyesal kemudian. Jangan mudah terpedaya dengan tawaran yang terlalu menarik.'],
+sukan:['Sukan merupakan aktiviti yang sangat digalakkan dalam kalangan remaja. Malangnya, ramai remaja lebih gemar menghabiskan masa dengan gajet berbanding bersukan. Sebenarnya, bersukan membawa pelbagai kebaikan kepada remaja kerana sukan bukan sahaja menyihatkan, malah membentuk sahsiah diri.',
+'Pertama sekali, [[1:bersukan dapat menyihatkan tubuh badan dan mencerdaskan minda]]. Remaja yang bersenam sekurang-kurangnya 60 minit sehari mempunyai jantung yang kuat dan berat badan yang terkawal. Badan yang cergas juga membolehkan mereka belajar dengan lebih fokus. Sebagai contoh, aktiviti berjoging dan berbasikal dapat membakar lemak berlebihan serta mengurangkan tekanan.',
+'Selain itu, sukan [[2:memupuk semangat berpasukan dan perpaduan]]. Melalui permainan seperti bola sepak dan bola jaring, remaja belajar bekerjasama untuk mencapai matlamat bersama. Contohnya, [[3:ramai atlet negara bermula di peringkat sekolah dan akhirnya mengharumkan nama negara di pentas antarabangsa]]. Jelaslah bahawa sukan mampu menyatupadukan remaja daripada pelbagai kaum.',
+'Kesimpulannya, bersukan menyihatkan badan serta memupuk semangat berpasukan. Sukan mengajar remaja bahawa berat sama dipikul, ringan sama dijinjing. Oleh itu, remaja haruslah menjadikan sukan sebagai amalan harian.'],
+usahawan:['Keusahawanan kini menjadi pilihan kerjaya yang menarik dalam kalangan belia. Kerajaan juga menyediakan pelbagai bantuan dan kursus untuk melahirkan lebih ramai usahawan muda. Persoalannya, apakah kepentingan keusahawanan dalam kalangan belia?',
+'Pertama sekali, [[1:keusahawanan membolehkan belia menjana pendapatan sendiri dan mengurangkan kadar pengangguran]]. Belia yang berniaga mampu mencipta peluang pekerjaan, bukan sekadar mencari pekerjaan. Sebagai contoh, [[3:pelajar kolej vokasional boleh menjadikan kemahiran membuat roti atau membaiki kenderaan sebagai modal untuk membuka perniagaan sendiri]]. Tuntasnya, keusahawanan dapat mengurangkan kebergantungan belia terhadap pekerjaan makan gaji.',
+'Selain itu, keusahawanan [[2:membuka peluang perniagaan digital dengan modal yang rendah]]. Belia boleh menjual produk secara dalam talian tanpa perlu menyewa kedai. Pasaran tanpa sempadan pula membolehkan produk mereka dijual ke seluruh negara. Contohnya, ramai usahawan muda berjaya menjual pakaian dan makanan melalui media sosial dengan pendapatan yang lumayan.',
+'Kesimpulannya, keusahawanan membantu belia berdikari dan menyumbang kepada ekonomi negara. Belia perlu berani mencuba kerana hendak seribu daya, tak hendak seribu dalih. Kerajaan dan ibu bapa pula perlu memberikan sokongan yang sewajarnya.'],
+bahasa:['Bahasa Melayu ialah bahasa kebangsaan dan bahasa rasmi negara kita. Namun begitu, [[3:penggunaan bahasa rojak dan ejaan yang salah di papan iklan dan media sosial]] semakin membimbangkan. Oleh itu, pelbagai usaha perlu dilakukan untuk memartabatkan bahasa Melayu.',
+'Pertama sekali, kerajaan dan sekolah perlu [[1:menganjurkan kempen seperti Bulan Bahasa Kebangsaan]]. Kempen ini dapat menyemarakkan semangat cinta akan bahasa Melayu dalam kalangan masyarakat. Sebagai contoh, pelbagai aktiviti bahasa dapat diadakan sepanjang bulan tersebut di sekolah dan pejabat kerajaan. Tuntasnya, kempen ini dapat menyedarkan masyarakat tentang kepentingan bahasa kebangsaan.',
+'Selain itu, pihak sekolah boleh [[2:mengadakan pertandingan pidato, deklamasi sajak dan penulisan esei]]. Pertandingan seperti ini menggalakkan pelajar menggunakan bahasa Melayu yang betul dan indah. Bakat pelajar dalam bidang pengucapan awam juga dapat digilap. Contohnya, pelajar yang menyertai pertandingan pidato akan lebih yakin bertutur dalam bahasa Melayu yang baku.',
+'Kesimpulannya, bahasa Melayu dapat dimartabatkan melalui kempen dan pertandingan bahasa. Semua pihak perlu memainkan peranan kerana bahasa jiwa bangsa. Generasi muda pula haruslah berbangga menggunakan bahasa Melayu dalam kehidupan seharian.'],
+gajet:['Gajet seperti telefon pintar dan tablet telah menjadi keperluan dalam kehidupan remaja masa kini. Malangnya, ramai remaja menggunakan gajet secara berlebihan sehingga melupakan tanggungjawab mereka. Tabiat ini membawa pelbagai kesan buruk kepada remaja.',
+'Pertama sekali, penggunaan gajet secara berlebihan [[1:menjejaskan kesihatan]] remaja. Mereka yang terlalu lama di hadapan skrin mudah mengalami mata letih dan kurang tidur. Sebagai contoh, [[3:remaja yang berjaga hingga lewat malam kerana bermain permainan dalam talian akan mengantuk di dalam kelas sehingga prestasi akademik merosot]]. Tambahan pula, remaja kurang aktif secara fizikal sehingga berisiko mengalami obesiti.',
+'Selain itu, [[2:hubungan kekeluargaan menjadi renggang]]. Hal ini demikian kerana remaja lebih leka dengan telefon walaupun ketika berada di meja makan bersama keluarga. Akhirnya, komunikasi antara ibu bapa dengan anak-anak semakin berkurangan. Contohnya, ahli keluarga hanya berdiam diri sambil menatap skrin masing-masing walaupun berada di ruang yang sama.',
+'Kesimpulannya, penggunaan gajet secara berlebihan menjejaskan kesihatan, pelajaran dan hubungan keluarga. Remaja perlu mengawal masa penggunaan gajet kerana ikut hati mati, ikut rasa binasa. Ibu bapa juga perlu memantau penggunaan gajet anak-anak.'],
+sungai:['Sungai merupakan sumber air yang penting bagi kehidupan manusia dan hidupan lain. Namun begitu, pencemaran sungai akibat sisa kilang dan sampah sarap semakin serius. Pencemaran ini membawa pelbagai kesan buruk kepada alam sekitar dan manusia.',
+'Pertama sekali, pencemaran sungai [[1:menyebabkan hidupan akuatik mati dan ekosistem sungai musnah]]. Bahan kimia yang dibuang ke dalam sungai mengurangkan kandungan oksigen dalam air. Akibatnya, ikan dan tumbuhan akuatik tidak dapat hidup dan sesetengah spesies mungkin pupus. Jelaslah bahawa pencemaran sungai mengancam keseimbangan ekosistem.',
+'Selain itu, [[2:bekalan air bersih kepada pengguna terganggu]]. Loji rawatan air terpaksa ditutup apabila sungai tercemar teruk. Contohnya, lebih 50,000 pengguna terjejas apabila bekalan air terputus selama tiga hari. Air yang tercemar juga boleh [[3:menyebabkan penyakit kulit, cirit-birit dan taun]] kepada penduduk.',
+'Kesimpulannya, pencemaran sungai mengancam hidupan akuatik, bekalan air dan kesihatan manusia. Semua pihak perlu menjaga sungai sebelum nasi menjadi bubur. Kilang-kilang hendaklah merawat sisa sebelum dilepaskan, manakala orang ramai pula tidak membuang sampah ke dalam sungai.']};
+const maPlain=id=>(MA[id]||[]).map(p=>p.replace(/\[\[\d:(.+?)\]\]/g,'$1')).join('\n\n');
+function renderMA(){const id=$('qsel').value,ps=MA[id];if(!ps){$('qans').innerHTML='';return}const lab=['Pendahuluan','Isi 1','Isi 2','Kesimpulan'];
+ const lo=maPlain(id).toLowerCase(),pb=PB.filter(p=>lo.includes(p[2])).map(p=>p[0]);
+ $('qans').innerHTML=`<div class="mans"><div class="mleg"><span class="b1">Bahan 1</span><span class="b2">Bahan 2</span><span class="b3">Bahan 3</span><span class="pbx">Peribahasa</span><span class="note">${wordsOf(maPlain(id)).length} patah perkataan · 4 perenggan</span></div>
+ ${ps.map((p,i)=>{let x=esc(p.replace(/\[\[(\d):(.+?)\]\]/g,'\u0001$1\u0002$2\u0003'));x=x.replace(/\u0001(\d)\u0002(.+?)\u0003/g,'<mark class="b$1">$2<sup>B$1</sup></mark>');pb.forEach(b=>{const k=esc(b.split(',')[0].toLowerCase());const r=new RegExp('('+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[^.]*)','i');x=x.replace(r,'<u class="pbx">$1</u>')});return `<p><span class="lab">${lab[i]}</span>${x}</p>`}).join('')}
+ <div class="row"><button class="sm pri" id="maAna">Analisis jawapan contoh</button></div></div>`;
+ $('maAna').onclick=()=>{runSemak(maPlain(id),'A');go('semak');toMain()}}
+/*QB*/
+/* bank soalan Bahagian B */
+const QB=[
+{set:1,id:'b1-1',dim:'Diri sendiri / murid',j:'fakta',tajuk:'Persediaan pelajar untuk menghadapi peperiksaan',stim:'Peperiksaan Sijil Pelajaran Malaysia (SPM) merupakan penentu hala tuju masa depan pelajar. Pelajar yang membuat persediaan rapi lebih yakin dan tenang ketika menduduki peperiksaan.',tug:'Berdasarkan petikan di atas, huraikan **persediaan-persediaan pelajar untuk menghadapi peperiksaan**.',isi:['Membuat jadual belajar yang sistematik dan mematuhinya','Membuat latihan dan menjawab kertas soalan tahun-tahun lepas','Belajar secara berkumpulan dan bertanya kepada guru','Menjaga kesihatan: makan seimbang dan tidur yang cukup','Bersedia dari segi mental dan rohani: tenang, yakin dan berdoa']},
+{set:1,id:'b1-2',dim:'Keluarga',j:'fakta',tajuk:'Peranan ibu bapa dalam membentuk sahsiah anak-anak',stim:'Ibu bapa ialah contoh teladan pertama yang dilihat dan diikuti oleh anak-anak sejak kecil. Sahsiah anak-anak banyak dicorakkan oleh didikan di rumah.',tug:'Huraikan **peranan ibu bapa dalam membentuk sahsiah anak-anak**.',isi:['Menjadi contoh teladan yang baik dari segi tutur kata dan perbuatan','Memberikan didikan agama dan nilai murni sejak kecil','Meluangkan masa berkualiti bersama anak-anak','Memantau pergaulan dan penggunaan media sosial anak-anak','Memberikan kasih sayang, galakan dan pujian']},
+{set:1,id:'b1-3',dim:'Masyarakat',j:'surat',tajuk:'Aduan tentang pencemaran sungai di kawasan kediaman',stim:'Sungai di kawasan kediaman anda semakin tercemar akibat pembuangan sampah dan sisa dari kilang berhampiran. Air sungai berbau busuk dan ikan-ikan didapati mati.',tug:'Sebagai Setiausaha Persatuan Penduduk, tulis sebuah **surat** kepada Pengarah Jabatan Alam Sekitar negeri anda untuk **mengadu tentang pencemaran sungai tersebut dan mencadangkan langkah-langkah untuk mengatasinya**.',isi:['Format surat kiriman rasmi: alamat pengirim, alamat penerima, tarikh, Tuan, tajuk','Masalah: sampah dan sisa kilang, air berbau busuk, ikan mati','Kesan kepada penduduk: ancaman penyakit, bekalan air dan aktiviti harian terganggu','Cadangan: pemantauan dan tindakan tegas ke atas kilang, tong sampah, kempen kesedaran, gotong-royong','Penutup: harapan tindakan segera; Sekian, terima kasih; Yang benar, tandatangan dan nama']},
+{set:1,id:'b1-4',dim:'Pendidikan',j:'fakta',tajuk:'Kepentingan mempelajari mata pelajaran Sejarah',stim:'Sejarah merupakan mata pelajaran wajib lulus dalam peperiksaan SPM. Namun begitu, masih ada pelajar yang menganggap Sejarah sebagai mata pelajaran yang membosankan.',tug:'Tulis sebuah **rencana** tentang **kepentingan mempelajari mata pelajaran Sejarah kepada pelajar**.',isi:['Format rencana: tajuk, nama dan institusi penulis','Mengenali asal usul dan perjuangan tokoh negara','Memupuk semangat patriotisme dan cinta akan tanah air','Mengambil iktibar daripada peristiwa lalu','Memahami kepentingan perpaduan kaum dan Perlembagaan negara']},
+{set:2,id:'b2-1',dim:'Diri sendiri / murid',j:'fakta',tajuk:'Langkah-langkah mengamalkan gaya hidup sihat dalam kalangan remaja',stim:'Penyakit tidak berjangkit seperti obesiti, darah tinggi dan kencing manis kini semakin banyak dihidapi oleh golongan muda.',tug:'Tulis sebuah **rencana** tentang **langkah-langkah mengamalkan gaya hidup sihat dalam kalangan remaja** untuk disiarkan dalam majalah kolej anda.',isi:['Format rencana: tajuk, nama dan institusi penulis','Mengamalkan pemakanan seimbang dan mengurangkan makanan segera','Bersenam secara berkala dan menyertai aktiviti sukan','Mendapatkan tidur dan rehat yang cukup','Menjauhi tabiat buruk seperti merokok, vape dan dadah']},
+{set:2,id:'b2-2',dim:'Keluarga',j:'ucapan',tajuk:'Cara-cara mengeratkan hubungan kekeluargaan',stim:'Kesibukan bekerja dan penggunaan gajet menyebabkan ahli keluarga semakin jarang meluangkan masa bersama-sama.',tug:'Sebagai wakil pelajar, anda diminta menyampaikan **ucapan** sempena Hari Keluarga kolej anda tentang **cara-cara mengeratkan hubungan kekeluargaan**. Tulis teks ucapan tersebut selengkapnya.',isi:['Format ucapan: sapaan hadirin mengikut kedudukan, pengenalan tajuk','Makan bersama-sama dan berbual tanpa gajet','Melakukan aktiviti riadah dan bercuti bersama keluarga','Mengamalkan komunikasi yang baik dan saling menghormati','Beribadat bersama dan menyambut hari istimewa ahli keluarga; penutup: harapan dan terima kasih']},
+{set:2,id:'b2-3',dim:'Masyarakat',j:'laporan',tajuk:'Laporan Program Gotong-royong Perdana Taman Perumahan',stim:'Persatuan Belia di kawasan anda telah menganjurkan Program Gotong-royong Perdana untuk membersihkan dan menceriakan taman perumahan serta mengeratkan semangat kejiranan.',tug:'Sebagai Setiausaha Persatuan Belia, tulis sebuah **laporan** tentang **program tersebut**.',isi:['Tajuk laporan dalam huruf besar','Pendahuluan: tarikh, masa, tempat, penganjur, perasmi dan jumlah peserta','Aktiviti mengikut urutan: taklimat, membersihkan longkang, mengecat dan menanam pokok','Penutup: jamuan, kesan program kepada semangat kejiranan','"Laporan disediakan oleh", tandatangan, nama, jawatan, tarikh']},
+{set:2,id:'b2-4',dim:'Pendidikan',j:'fakta',tajuk:'Kepentingan kegiatan kokurikulum kepada pelajar',stim:'Kegiatan kokurikulum ialah sebahagian daripada sistem pendidikan negara yang membentuk modal insan yang seimbang dari segi jasmani, emosi, rohani dan intelek.',tug:'Huraikan **kepentingan kegiatan kokurikulum kepada pelajar**.',isi:['Membina sahsiah dan disiplin diri','Menggilap bakat dan potensi pelajar','Memupuk semangat kerjasama dan perpaduan','Melatih kemahiran kepimpinan','Mengisi masa lapang dan menyihatkan tubuh badan']}];
+function qbItem(q){return `<div class="qbq"><div class="qbn">${q.id.slice(-1)}</div><div><div class="qb qbst"><p class="pk">${esc(q.stim)}</p></div><p class="qins"><i>${fmt(q.tug)}</i></p></div></div>`}
+function renderQB(){const s=+$('qbset').value,qs=QB.filter(q=>q.set===s);
+ $('qbview').innerHTML=`<div class="qpaper"><div class="qhead"><span>Latihan SPM · Bahasa Melayu Kertas 1</span><span>1103/1</span></div><div class="qtitle">BAHAGIAN B</div><div class="qmark">[70 markah]</div>
+ <p class="qins"><i>Bahagian ini mengandungi <b>empat</b> soalan. Jawab <b>satu</b> soalan.</i></p><p class="qins"><i>Tulis sebuah karangan yang panjangnya <b>antara 350 hingga 500 patah perkataan</b>.</i></p>${qs.map(qbItem).join('')}</div>`;
+ $('qbpanduan').innerHTML=qs.map(q=>`<details class="qtips"><summary>Soalan ${q.id.slice(-1)} · Dimensi ${esc(q.dim)}: panduan isi</summary><ul class="steps">${q.isi.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><button class="sm pri" data-qb="${q.id}">Jawab soalan ${q.id.slice(-1)}</button></details>`).join('')}
+$('qbset').onchange=renderQB;
+$('qbpanduan').addEventListener('click',e=>{const b=e.target.closest('[data-qb]');if(!b)return;const q=QB.find(x=>x.id===b.dataset.qb);S.soalan=q.id;S.tajuk=q.tajuk;S.b='B';S.j=q.j;save();renderR();upd();showQ();go('tulis');toMain();$('info').textContent='Soalan Bahagian B dipilih. Sasaran 350 hingga 500 patah perkataan.'});
+renderQB();
+$('stB').textContent=QB.length;
+
+showQ();
+$('qlihat').onclick=()=>{const o=$('qans').hidden;$('qans').hidden=!o;$('qlihat').textContent=o?'Sembunyikan jawapan contoh':'Lihat jawapan contoh';if(o)renderMA()};
+
+
+/* ===== Supabase: praujian, pascaujian dan papan pemuka guru ===== */
+const SB_URL='https://mlltcqpxqdjzyomkqwzf.supabase.co',SB_KEY='sb_publishable_wI2RxYUHQgLcRZiRledg2g_4euYdhqJ';
+let sbc=null;
+async function sbInit(){if(sbc)return sbc;await new Promise((res,rej)=>{if(window.supabase)return res();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';s.onload=res;s.onerror=()=>rej(new Error('PUSTAKA'));document.head.appendChild(s)});sbc=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,storageKey:'kpd-auth'}});return sbc}
+const sbErr=e=>{const m=String(e&&e.message||e);if(/UJIAN_TUTUP/.test(m))return 'Ujian ini belum dibuka atau sudah ditutup oleh guru.';if(/SUDAH_DIDUDUKI/.test(m))return 'Anda telah menduduki ujian ini. Setiap ujian hanya boleh diduduki sekali.';if(/Invalid login/i.test(m))return 'E-mel atau kata laluan tidak tepat.';if(/PUSTAKA|Failed to fetch|NetworkError|Load failed|fetch/i.test(m))return 'Tidak dapat berhubung dengan pelayan. Ujian dan papan pemuka guru hanya berfungsi pada pautan rasmi aplikasi (GitHub Pages) dengan sambungan Internet.';if(/kpd_|does not exist|schema cache/i.test(m))return 'Pangkalan data belum disediakan. Sila jalankan fail karangan-pintar.sql di Supabase.';return m};
+const qTitle=id=>{const q=QA.find(x=>x.id===id);return q?q.tema:id};
+const lipOf=(q,t)=>{const lo=t.toLowerCase();return q?q.b.map(x=>x.kw.some(k=>lo.includes(k))):[]};
+const normN=s=>s.trim().replace(/\s+/g,' ').toUpperCase();
+let UT=null,U={};
+async function initUjian(){if(U.aktif)return;$('uMsg').textContent='';$('uStatus').innerHTML='<span class="note">Menyemak status ujian…</span>';
+ try{const sb=await sbInit();const {data,error}=await sb.rpc('kpd_tetapan_awam');if(error)throw error;UT=data&&data[0];
+  const op=[];if(UT.pra_buka)op.push(['pra','Praujian']);if(UT.pasca_buka)op.push(['pasca','Pascaujian']);
+  $('uStatus').innerHTML=`<span class="chip">Praujian: ${UT.pra_buka?'dibuka':'ditutup'}</span><span class="chip">Pascaujian: ${UT.pasca_buka?'dibuka':'ditutup'}</span><span class="chip">Masa: ${UT.masa_minit} minit</span>`;
+  $('uJenis').innerHTML=op.length?op.map(([v,t])=>`<option value="${v}">${t}</option>`).join(''):'<option value="">Tiada ujian dibuka</option>';
+  const d=JSON.parse(localStorage.getItem('kpd-ujian')||'null');if(d&&d.mula)mulaUjian(d)}
+ catch(e){$('uStatus').innerHTML='';$('uMsg').className='msg bad';$('uMsg').textContent=sbErr(e)}}
+$('uForm').addEventListener('submit',e=>{e.preventDefault();const j=$('uJenis').value;if(!UT||!j){$('uMsg').className='msg bad';$('uMsg').textContent='Tiada ujian yang dibuka sekarang.';return}
+ const nama=normN($('uNama').value),kelas=normN($('uKelas').value);if(nama.length<2||!kelas){$('uMsg').className='msg bad';$('uMsg').textContent='Isi nama dan kelas dengan lengkap.';return}
+ mulaUjian({nama,kelas,jenis:j,soalan:j==='pra'?UT.soalan_pra:UT.soalan_pasca,minit:UT.masa_minit,mula:Date.now(),teks:''})});
+let uIv=null;
+function simpanU(){try{localStorage.setItem('kpd-ujian',JSON.stringify(U))}catch(e){}}
+function mulaUjian(d){U=Object.assign({aktif:true},d);simpanU();document.body.classList.add('ujian-on');
+ $('uMula').hidden=true;$('uSelesai').hidden=true;$('uRuang').hidden=false;$('uTajuk').textContent=(U.jenis==='pra'?'Praujian':'Pascaujian')+' · Bahagian A';$('uSiapa').textContent=U.nama+' · '+U.kelas;
+ const q=QA.find(x=>x.id===U.soalan);$('uSoalan').innerHTML=q?soalanHTML(q):'<p class="msg bad">Soalan tidak dijumpai.</p>';$('ued').value=U.teks||'';uWc();
+ clearInterval(uIv);const tick=()=>{const left=Math.max(0,Math.round((U.mula+U.minit*60000-Date.now())/1000));$('uClock').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');$('uClock').classList.toggle('low',left<300);if(left<=0){clearInterval(uIv);hantarUjian(true)}};tick();uIv=setInterval(tick,1000);scrollTo({top:0})}
+function uWc(){$('uWc').textContent=wordsOf($('ued').value).length}
+$('ued').addEventListener('input',()=>{U.teks=$('ued').value;simpanU();uWc()});
+$('uHantar').onclick=()=>$('cfHantar').classList.add('on');$('takHantar').onclick=()=>$('cfHantar').classList.remove('on');$('yaHantar').onclick=()=>{$('cfHantar').classList.remove('on');hantarUjian(false)};
+async function hantarUjian(auto){if(U.hantar)return;U.hantar=true;const t=$('ued').value,q=QA.find(x=>x.id===U.soalan),r=analisis(t,TK.a.A),lip=lipOf(q,t);
+ $('uMsg2').className='msg';$('uMsg2').textContent=auto?'Masa tamat. Jawapan sedang dihantar…':'Jawapan sedang dihantar…';
+ try{const sb=await sbInit();const {error}=await sb.rpc('kpd_hantar',{p_nama:U.nama,p_kelas:U.kelas,p_jenis:U.jenis,p_teks:t,p_bil:r.w,p_skor:r.total,p_butiran:{sc:r.sc,pw:r.pw.length,pb:r.pb,iss:r.iss.map(x=>x.tt),lip}});if(error)throw error;
+  clearInterval(uIv);try{localStorage.removeItem('kpd-ujian')}catch(e){}document.body.classList.remove('ujian-on');U={};
+  $('uRuang').hidden=true;$('uSelesai').hidden=false;
+  $('uSelesai').innerHTML=`<div class="card" style="max-width:640px;margin:0 auto;text-align:center"><h2>Jawapan berjaya dihantar</h2><p>${auto?'Masa ujian telah tamat dan jawapan anda dihantar secara automatik.':'Terima kasih. Jawapan anda telah diterima.'}</p>
+   <div class="gstats" style="margin:16px 0"><div><b>${r.w}</b><span>patah perkataan</span></div><div><b>${r.total}/50</b><span>skor semakan automatik</span></div><div><b>${lip.filter(Boolean).length}/${lip.length}</b><span>bahan disentuh</span></div></div>
+   <p class="note">Markah sebenar /30 akan diberikan oleh guru. Semak markah anda kemudian melalui "Semak markah saya".</p><button class="pri" id="uBalik">Kembali</button></div>`;
+  $('uBalik').onclick=()=>{$('uSelesai').hidden=true;$('uMula').hidden=false;initUjian()}}
+ catch(e){U.hantar=false;simpanU();$('uMsg2').className='msg bad';$('uMsg2').textContent=sbErr(e)+' Jawapan anda masih disimpan dalam peranti ini. Cuba hantar semula.';if(/SUDAH_DIDUDUKI|UJIAN_TUTUP/.test(String(e&&e.message))){clearInterval(uIv);document.body.classList.remove('ujian-on');try{localStorage.removeItem('kpd-ujian')}catch(x){}}}}
+$('rForm').addEventListener('submit',async e=>{e.preventDefault();$('rHasil').innerHTML='<p class="note">Menyemak…</p>';
+ try{const sb=await sbInit();const {data,error}=await sb.rpc('kpd_semak_status',{p_nama:$('rNama').value,p_kelas:$('rKelas').value});if(error)throw error;
+  $('rHasil').innerHTML=data.length?data.map(x=>`<div class="gitem"><div class="gh"><span class="tag ${x.jenis}">${x.jenis==='pra'?'Praujian':'Pascaujian'}</span><b>${esc(qTitle(x.soalan_id))}</b></div>
+   <div class="gstats" style="margin-top:10px"><div><b>${x.markah_guru??'–'}${x.markah_guru!=null?'/30':''}</b><span>${x.markah_guru!=null?'markah guru':'belum dinilai guru'}</span></div><div><b>${x.skor_auto}/50</b><span>skor automatik</span></div><div><b>${x.bil_perkataan}</b><span>patah perkataan</span></div></div>${x.ulasan?`<p style="margin:10px 0 0"><b>Ulasan guru:</b> ${esc(x.ulasan)}</p>`:''}</div>`).join(''):'<p class="note">Tiada rekod dijumpai. Pastikan nama dan kelas ditaip sama seperti semasa ujian.</p>'}
+ catch(err){$('rHasil').innerHTML=`<p class="msg bad">${esc(sbErr(err))}</p>`}});
+
+/* papan pemuka guru */
+let G={rows:[],user:null};
+const m30=x=>x.markah_guru!=null?x.markah_guru:Math.round((x.skor_auto||0)*30/50);
+async function initGuru(){try{const sb=await sbInit();const {data:{user}}=await sb.auth.getUser();if(user){const {data:ok}=await sb.rpc('is_guru');if(ok){G.user=user;return bukaPanel()}}$('gLogin').hidden=false;$('gPanel').hidden=true}catch(e){$('gMsg').className='msg bad';$('gMsg').textContent=sbErr(e)}}
+$('gForm').addEventListener('submit',async e=>{e.preventDefault();$('gMsg').className='msg';$('gMsg').textContent='Log masuk…';
+ try{const sb=await sbInit();const {data,error}=await sb.auth.signInWithPassword({email:$('gEmel').value.trim().toLowerCase(),password:$('gPw').value});if(error)throw error;
+  const {data:ok}=await sb.rpc('is_guru');if(!ok){await sb.auth.signOut();throw new Error('Akaun ini bukan akaun guru.')}G.user=data.user;$('gPw').value='';$('gMsg').textContent='';bukaPanel()}
+ catch(err){$('gMsg').className='msg bad';$('gMsg').textContent=sbErr(err)}});
+$('gKeluar').onclick=async()=>{try{await sbc.auth.signOut()}catch(e){}G={rows:[],user:null};$('gPanel').hidden=true;$('gLogin').hidden=false};
+$('gMuat').onclick=()=>bukaPanel();
+async function bukaPanel(){$('gLogin').hidden=true;$('gPanel').hidden=false;$('gSiapa').textContent='Log masuk sebagai '+(G.user.email||'guru');
+ const opt=QA.map(q=>`<option value="${q.id}">${esc(q.tema)}</option>`).join('');$('tPra').innerHTML=opt;$('tPasca').innerHTML=opt;
+ try{const sb=sbc;const t=await sb.from('kpd_tetapan').select('*').eq('id',1).single();if(t.error)throw t.error;const s=t.data;
+  $('tPra').value=s.soalan_pra;$('tPasca').value=s.soalan_pasca;$('tMasa').value=s.masa_minit;$('tPraBuka').checked=s.pra_buka;$('tPascaBuka').checked=s.pasca_buka;
+  const r=await sb.from('kpd_karangan').select('*').order('created_at',{ascending:true});if(r.error)throw r.error;G.rows=r.data;
+  const kl=[...new Set(G.rows.map(x=>x.kelas))].sort();$('gKelas').innerHTML='<option value="">Semua kelas</option>'+kl.map(k=>`<option>${esc(k)}</option>`).join('');renderGuru()}
+ catch(e){$('gStats').innerHTML=`<p class="msg bad">${esc(sbErr(e))}</p>`}}
+$('tSimpan').onclick=async()=>{$('tMsg').textContent='Menyimpan…';try{const m=Math.min(120,Math.max(10,+$('tMasa').value||45));const {error}=await sbc.from('kpd_tetapan').update({soalan_pra:$('tPra').value,soalan_pasca:$('tPasca').value,masa_minit:m,pra_buka:$('tPraBuka').checked,pasca_buka:$('tPascaBuka').checked,updated_at:new Date().toISOString()}).eq('id',1);if(error)throw error;$('tMsg').textContent='Tetapan disimpan. Pelajar akan melihat perubahan apabila membuka halaman Ujian.'}catch(e){$('tMsg').textContent=sbErr(e)}};
+$('gKelas').onchange=()=>renderGuru();$('gJenis').onchange=()=>renderGuru();
+function gRows(){const k=$('gKelas').value;return G.rows.filter(x=>!k||x.kelas===k)}
+function renderGuru(){const rows=gRows(),pra=rows.filter(x=>x.jenis==='pra'),pas=rows.filter(x=>x.jenis==='pasca'),avg=a=>a.length?a.reduce((s,x)=>s+m30(x),0)/a.length:null;
+ const key=x=>x.nama+'|'+x.kelas,pel=new Set(rows.map(key)),ap=avg(pra),aq=avg(pas);
+ const pair=[...pel].map(k=>({k,p:pra.find(x=>key(x)===k),q:pas.find(x=>key(x)===k)})),both=pair.filter(x=>x.p&&x.q),naik=both.filter(x=>m30(x.q)>m30(x.p)).length;
+ const dlt=both.length?both.reduce((s,x)=>s+m30(x.q)-m30(x.p),0)/both.length:null;
+ $('gStats').innerHTML=`<div><b>${pel.size}</b><span>pelajar</span></div><div><b>${pra.length} / ${pas.length}</b><span>karangan pra / pasca</span></div><div><b>${ap==null?'–':ap.toFixed(1)}</b><span>purata praujian /30</span></div><div><b>${aq==null?'–':aq.toFixed(1)}</b><span>purata pascaujian /30</span></div><div class="up"><b>${dlt==null?'–':(dlt>=0?'+':'')+dlt.toFixed(1)}</b><span>purata peningkatan (${both.length} pelajar lengkap)</span></div><div class="up"><b>${both.length?Math.round(naik/both.length*100)+'%':'–'}</b><span>pelajar meningkat</span></div>`;
+ $('gChart').innerHTML=pair.length?pair.map(x=>{const nm=x.k.split('|')[0];return `<div class="gpair"><span title="${esc(nm)}">${esc(nm)}</span><div class="gb">${x.p?`<i class="p" style="width:${m30(x.p)/30*85}%"><em>${m30(x.p)}</em></i>`:'<i class="p" style="width:0"><em>–</em></i>'}${x.q?`<i class="q" style="width:${m30(x.q)/30*85}%"><em>${m30(x.q)}</em></i>`:'<i class="q" style="width:0"><em>–</em></i>'}</div></div>`}).join(''):'<p class="note">Belum ada karangan dihantar.</p>';
+ const ec={};rows.forEach(x=>((x.butiran&&x.butiran.iss)||[]).forEach(t=>ec[t]=(ec[t]||0)+1));const el=Object.entries(ec).sort((a,b)=>b[1]-a[1]).slice(0,8),mx=el.length?el[0][1]:1;
+ $('gErr').innerHTML=el.length?el.map(([t,n])=>`<div class="grow"><span>${esc(t)}</span><b style="text-align:right">${n}</b><div class="bar"><i style="width:${n/mx*100}%"></i></div></div>`).join(''):'<p class="note">Tiada data.</p>';
+ const lc=[0,0,0];rows.forEach(x=>((x.butiran&&x.butiran.lip)||[]).forEach((v,i)=>{if(v)lc[i]++}));
+ $('gLip').innerHTML=rows.length?lc.map((n,i)=>`<div class="grow"><span>Bahan ${i+1} disentuh</span><b style="text-align:right">${Math.round(n/rows.length*100)}%</b><div class="bar"><i style="width:${n/rows.length*100}%;background:#6c2bd9"></i></div></div>`).join(''):'<p class="note">Tiada data.</p>';
+ const j=$('gJenis').value,list=rows.filter(x=>!j||x.jenis===j).slice().reverse();
+ $('gList').innerHTML=list.length?list.map(x=>`<div class="gitem" data-id="${x.id}"><div class="gh"><span class="tag ${x.jenis}">${x.jenis==='pra'?'Praujian':'Pascaujian'}</span><b>${esc(x.nama)}</b><span class="note">${esc(x.kelas)} · ${esc(qTitle(x.soalan_id))} · ${new Date(x.created_at).toLocaleString('ms-MY')}</span></div>
+  <div class="chips" style="margin-top:8px"><span class="chip">${x.bil_perkataan} patah perkataan</span><span class="chip">Skor automatik ${x.skor_auto}/50</span><span class="chip">Markah ${x.markah_guru!=null?x.markah_guru+'/30':'('+m30(x)+'/30)'}</span></div>
+  <details><summary>Baca karangan</summary><div class="gteks">${esc(x.teks)}</div></details>
+  <div class="gnilai"><label class="f">Markah /30<input type="number" min="0" max="30" class="gm" value="${x.markah_guru??''}"></label><label class="f">Ulasan<textarea class="gu" rows="1">${esc(x.ulasan||'')}</textarea></label><button class="sm pri gs">Simpan</button></div><p class="note gok" style="margin:6px 0 0"></p></div>`).join(''):'<p class="note">Tiada karangan.</p>'}
+$('gList').addEventListener('click',async e=>{const b=e.target.closest('.gs');if(!b)return;const it=b.closest('.gitem'),id=it.dataset.id,v=it.querySelector('.gm').value,u=it.querySelector('.gu').value.trim(),ok=it.querySelector('.gok');
+ const m=v===''?null:Math.max(0,Math.min(30,Math.round(+v)));ok.textContent='Menyimpan…';
+ try{const {error}=await sbc.from('kpd_karangan').update({markah_guru:m,ulasan:u||null,dinilai_oleh:G.user.id}).eq('id',id);if(error)throw error;const row=G.rows.find(x=>x.id===id);row.markah_guru=m;row.ulasan=u||null;ok.textContent='Disimpan.';renderGuru()}catch(err){ok.textContent=sbErr(err)}});
+function csv(){const h=['nama','kelas','ujian','soalan','patah_perkataan','skor_auto_50','markah_guru_30','markah_digunakan_30','ulasan','tarikh'];const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
+ return [h.join(',')].concat(gRows().map(x=>[x.nama,x.kelas,x.jenis,qTitle(x.soalan_id),x.bil_perkataan,x.skor_auto,x.markah_guru,m30(x),x.ulasan,new Date(x.created_at).toLocaleString('ms-MY')].map(q).join(','))).join('\n')}
+$('gCsv').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv()],{type:'text/csv'}));a.download='karangan-pintar-markah.csv';document.body.appendChild(a);a.click();a.remove()}catch(e){}};
+$('gSalin').onclick=async()=>{try{await navigator.clipboard.writeText(csv());$('gSalin').textContent='Disalin'}catch(e){$('gSalin').textContent='Gagal menyalin'}};
+tabs.forEach(b=>b.addEventListener('click',()=>{if(b.dataset.t==='ujian')initUjian();if(b.dataset.t==='guru')initGuru()}));
+
+renderR();upd();go('rancang');
+}
+</script>
+</body></html>
