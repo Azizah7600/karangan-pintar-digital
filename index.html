@@ -260,6 +260,34 @@ nav.mini button.mref{font-weight:500}
 .big2{min-height:54px;padding:12px 26px;font-size:17px}
 @media(max-width:640px){.two,.fgrid,.w4{grid-template-columns:minmax(0,1fr)}.nfoot button{flex:1}}
 .lupa{margin-top:10px}.lupa summary{font-size:14px;color:#6c2bd9;min-height:32px}
+.ann{position:fixed;inset:0;z-index:70;background:#0b0620cc;display:grid;place-items:stretch;padding:12px}
+.ann[hidden]{display:none}
+.annbox{background:var(--bg);border-radius:20px;display:flex;flex-direction:column;overflow:hidden;max-width:1300px;width:100%;margin:0 auto}
+.annhead{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 16px;background:linear-gradient(120deg,#2a0e6b,#5b1aa8 50%,#a3177a);color:#fff}
+.annhead small{display:block;color:#ffc83d;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.annhead b{display:block;font-size:17px}.annhead .note{color:#e6dcff}
+.anntool{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+.anntool #annPilih{flex:1 1 100%;font-weight:600}.anntool #annPilih.ada{color:#6c2bd9}
+.anntool input{flex:1 1 260px;min-height:44px}
+.annbtn{display:flex;flex-wrap:wrap;gap:8px}
+.an-b{min-height:46px;font-weight:700;border:0;color:#fff}.an-b.merah{background:#e5253c}.an-b.kuning{background:#e0a100;color:#2a1a00}.an-b.hijau{background:#16a34a}
+.annmain{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 320px;min-height:0}
+.anntext{margin:0;border-radius:0;border:0;overflow:auto;font-size:18px;line-height:2;padding:18px 22px;-webkit-user-select:text;user-select:text;white-space:pre-wrap}
+.annside{border-left:1px solid var(--line);overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
+.annside h4{margin:0}
+#annList{margin:0;padding-left:22px;font-size:14px;display:grid;gap:8px}
+#annList li{padding:6px 8px;border-radius:10px;background:var(--panel)}#annList li.on{outline:2px solid #6c2bd9}
+#annList .lt{font-weight:600}#annList button{margin-left:6px;min-height:30px;padding:2px 8px;font-size:12px}
+.annmark{display:grid;gap:10px;margin-top:auto;border-top:1px solid var(--line);padding-top:12px}
+mark.an{color:inherit;border-radius:3px;padding:1px 0;cursor:pointer}
+mark.an.merah{background:#ffd5da;box-shadow:inset 0 -3px 0 #e5253c}mark.an.kuning{background:#fff1b3;box-shadow:inset 0 -3px 0 #e0a100}mark.an.hijau{background:#d4f5df;box-shadow:inset 0 -3px 0 #16a34a}
+mark.an[data-n]::after{content:attr(data-n);font:800 10px/1 Lexend,sans-serif;color:#fff;background:#3b2a7a;border-radius:8px;padding:2px 4px;margin-left:2px;vertical-align:super}
+mark.an.on{outline:2px solid #6c2bd9}
+mark.an-pilih{background:#c9b8f7;color:inherit;border-radius:3px}
+.anleg{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;margin:8px 0}.anleg span{padding:2px 8px;border-radius:12px}
+.anleg .merah{background:#ffd5da}.anleg .kuning{background:#fff1b3}.anleg .hijau{background:#d4f5df}
+.annotes{margin:8px 0 0;padding-left:22px;font-size:14px}
+.tag.ok{background:#d4f5df;color:#14532d}.tag.belum{background:#fde68a;color:#78350f}
+@media(max-width:900px){.annmain{grid-template-columns:minmax(0,1fr);overflow:auto}.anntext{overflow:visible}.annside{border-left:0;border-top:1px solid var(--line)}.ann{padding:0}.annbox{border-radius:0}}
 /* MENU CARDS */
 .menuwrap{position:relative;margin-top:clamp(-96px,-8vw,-64px);z-index:2}
 nav.menu{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
@@ -649,6 +677,23 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
  </div>
 </section>
 
+<div class="ann" id="ann" hidden role="dialog" aria-modal="true" aria-label="Semak dan tanda karangan">
+ <div class="annbox">
+  <div class="annhead"><div><small>Semak &amp; tanda karangan</small><b id="annNama"></b><span id="annInfo" class="note"></span></div><button class="sm" id="annTutup">Tutup ✕</button></div>
+  <div class="anntool">
+   <span class="note" id="annPilih">Sentuh satu perkataan, atau seret untuk memilih beberapa perkataan.</span>
+   <input id="annNota" maxlength="200" placeholder="Catatan (pilihan), cth: ejaan betul: menggalakkan">
+   <div class="annbtn"><button class="an-b merah" data-j="merah">Kesalahan</button><button class="an-b kuning" data-j="kuning">Perlu dibaiki</button><button class="an-b hijau" data-j="hijau">Bagus</button><button class="sm" id="annBatal">Batal pilihan</button></div>
+  </div>
+  <div class="annmain">
+   <div class="anntext gteks" id="annTeks"></div>
+   <aside class="annside"><h4>Senarai tanda (<span id="annBil">0</span>)</h4><ol id="annList"></ol>
+    <div class="annmark"><label class="f">Markah /30<input id="annM" type="number" min="0" max="30"></label><label class="f">Ulasan keseluruhan<textarea id="annU" rows="3" maxlength="2000"></textarea></label>
+    <button class="pri" id="annSimpan">Simpan &amp; hantar kepada pelajar</button><p class="msg" id="annMsg"></p></div></aside>
+  </div>
+ </div>
+</div>
+
 <section id="bank" hidden>
  <div class="card" style="margin-bottom:18px;background:var(--bg);border:1.5px solid var(--line)"><h2>Panjang karangan SPM Bahasa Melayu Kertas 1</h2>
   <table class="stack"><thead><tr><th>Tahap</th><th>Peperiksaan</th><th>Bahagian</th><th>Panjang ditetapkan</th></tr></thead><tbody id="tahapTab"></tbody></table>
@@ -996,9 +1041,9 @@ async function initUjian(){if(U.aktif)return;$('uMsg').textContent='';$('lMsg').
   muatMarkah();
   const d=JSON.parse(localStorage.getItem('kpd-ujian')||'null');if(d&&d.mula&&d.uid===PEL.id)mulaUjian(d)}
  catch(e){$('lMsg').className='msg bad';$('lMsg').textContent=sbErr(e)}}
-async function muatMarkah(){try{const {data,error}=await sbc.from('kpd_karangan').select('jenis,soalan_id,bil_perkataan,skor_auto,markah_guru,ulasan,created_at').eq('pelajar_id',PEL.id).order('created_at');if(error)throw error;PEL.done=data.map(x=>x.jenis);
+async function muatMarkah(){try{const {data,error}=await sbc.from('kpd_karangan').select('*').eq('pelajar_id',PEL.id).order('created_at');if(error)throw error;PEL.done=data.map(x=>x.jenis);
   $('rHasil').innerHTML=data.length?data.map(x=>`<div class="gitem"><div class="gh"><span class="tag ${x.jenis}">${x.jenis==='pra'?'Praujian':'Pascaujian'}</span><b>${esc(qTitle(x.soalan_id))}</b></div>
-   <div class="gstats" style="margin-top:10px"><div><b>${x.markah_guru??'–'}${x.markah_guru!=null?'/30':''}</b><span>${x.markah_guru!=null?'markah guru':'belum dinilai guru'}</span></div><div><b>${x.skor_auto}/50</b><span>skor automatik</span></div><div><b>${x.bil_perkataan}</b><span>patah perkataan</span></div></div>${x.ulasan?`<p style="margin:10px 0 0"><b>Ulasan guru:</b> ${esc(x.ulasan)}</p>`:''}</div>`).join(''):'<p class="note">Anda belum menduduki sebarang ujian.</p>'}
+   <div class="gstats" style="margin-top:10px"><div><b>${x.markah_guru??'–'}${x.markah_guru!=null?'/30':''}</b><span>${x.markah_guru!=null?'markah guru':'belum dinilai guru'}</span></div><div><b>${x.skor_auto}/50</b><span>skor automatik</span></div><div><b>${x.bil_perkataan}</b><span>patah perkataan</span></div></div>${x.ulasan?`<p style="margin:10px 0 0"><b>Ulasan guru:</b> ${esc(x.ulasan)}</p>`:''}${x.dinilai_pada?`<details style="margin-top:10px"${Array.isArray(x.anotasi)&&x.anotasi.length?' open':''}><summary>Lihat karangan yang telah disemak${Array.isArray(x.anotasi)&&x.anotasi.length?' ('+x.anotasi.length+' tanda)':''}</summary><div class="anleg"><span class="merah">Kesalahan</span><span class="kuning">Perlu dibaiki</span><span class="hijau">Bagus</span></div><div class="gteks">${annHTML(x.teks,x.anotasi)}</div>${(()=>{const ms=(x.anotasi||[]).slice().sort((a,b)=>a.s-b.s).filter(m=>m.n);return ms.length?`<ol class="annotes">${ms.map(m=>`<li><b>“${esc(String(x.teks).slice(m.s,m.e).slice(0,50))}”</b>: ${esc(m.n)}</li>`).join('')}</ol>`:''})()}</details>`:''}</div>`).join(''):'<p class="note">Anda belum menduduki sebarang ujian.</p>'}
  catch(e){$('rHasil').innerHTML=`<p class="msg bad">${esc(sbErr(e))}</p>`}}
 $('lKeDaftar').onclick=()=>{$('dForm').hidden=!$('dForm').hidden};
 $('lForm').addEventListener('submit',async e=>{e.preventDefault();$('lMsg').className='msg';$('lMsg').textContent='Log masuk…';
@@ -1072,7 +1117,7 @@ function renderGuru(){const rows=gRows(),pra=rows.filter(x=>x.jenis==='pra'),pas
  const j=$('gJenis').value,list=rows.filter(x=>!j||x.jenis===j).slice().reverse();
  $('gList').innerHTML=list.length?list.map(x=>`<div class="gitem" data-id="${x.id}"><div class="gh"><span class="tag ${x.jenis}">${x.jenis==='pra'?'Praujian':'Pascaujian'}</span><b>${esc(x.nama)}</b><span class="note">${x.no_matrik?'AG: '+esc(x.no_matrik)+' · ':''}${x.institusi?esc(x.institusi)+' · ':''}${esc(x.kelas)} · ${esc(qTitle(x.soalan_id))} · ${new Date(x.created_at).toLocaleString('ms-MY')}</span></div>
   <div class="chips" style="margin-top:8px"><span class="chip">${x.bil_perkataan} patah perkataan</span><span class="chip">Skor automatik ${x.skor_auto}/50</span><span class="chip">Markah ${x.markah_guru!=null?x.markah_guru+'/30':'('+m30(x)+'/30)'}</span></div>
-  <details><summary>Baca karangan</summary><div class="gteks">${esc(x.teks)}</div></details>
+  <div class="row" style="margin-top:10px"><button class="sm pri gann">Semak &amp; tanda karangan</button><span class="tag ${x.dinilai_pada?'ok':'belum'}">${x.dinilai_pada?'Sudah disemak':'Belum disemak'}</span>${Array.isArray(x.anotasi)&&x.anotasi.length?`<span class="note">${x.anotasi.length} tanda</span>`:''}</div>
   <div class="gnilai"><label class="f">Markah /30<input type="number" min="0" max="30" class="gm" value="${x.markah_guru??''}"></label><label class="f">Ulasan<textarea class="gu" rows="1">${esc(x.ulasan||'')}</textarea></label><button class="sm pri gs">Simpan</button></div><p class="note gok" style="margin:6px 0 0"></p></div>`).join(''):'<p class="note">Tiada karangan.</p>'}
 $('gList').addEventListener('click',async e=>{const b=e.target.closest('.gs');if(!b)return;const it=b.closest('.gitem'),id=it.dataset.id,v=it.querySelector('.gm').value,u=it.querySelector('.gu').value.trim(),ok=it.querySelector('.gok');
  const m=v===''?null:Math.max(0,Math.min(30,Math.round(+v)));ok.textContent='Menyimpan…';
@@ -1179,6 +1224,44 @@ $('gBaruF').addEventListener('submit',async e=>{e.preventDefault();const m=$('gB
   m.className='msg good';m.textContent='Kata laluan baharu telah disimpan.';$('gBaruF').reset();setTimeout(()=>{RECOV=false;$('gBaru').hidden=true;initGuru()},1200)}
  catch(err){m.className='msg bad';m.textContent=/session|expired|invalid/i.test(String(err.message))?'Pautan telah tamat tempoh. Sila minta pautan set semula yang baharu.':sbErr(err)}});
 if(/type=recovery/.test(location.hash)||/[?&]code=/.test(location.search)){sbInit().then(sb=>{bukaBaru();sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')bukaBaru()})}).catch(()=>{})}
+
+/* ===== Guru menanda karangan ===== */
+const JN={merah:'Kesalahan',kuning:'Perlu dibaiki',hijau:'Bagus'};
+function annHTML(t,marks,pilih,on){t=String(t||'');const ms=(marks||[]).slice().sort((a,b)=>a.s-b.s);let n=0;const num=ms.map(m=>m.n?++n:0);
+ const seg=ms.map((m,i)=>({s:m.s,e:m.e,cls:'an '+m.j+(on===i?' on':''),i,n:num[i]}));
+ if(pilih&&!ms.some(m=>m.s<pilih[1]&&pilih[0]<m.e))seg.push({s:pilih[0],e:pilih[1],cls:'an-pilih'});
+ seg.sort((a,b)=>a.s-b.s);let h='',p=0;
+ seg.forEach(g=>{if(g.s<p)return;h+=esc(t.slice(p,g.s))+`<mark class="${g.cls}"${g.i!=null?` data-i="${g.i}"`:''}${g.n?` data-n="${g.n}"`:''}>${esc(t.slice(g.s,g.e))}</mark>`;p=g.e});
+ return h+esc(t.slice(p))}
+let AN={row:null,marks:[],sel:null,on:null};
+function annRender(){const t=AN.row.teks||'';AN.marks.sort((a,b)=>a.s-b.s);$('annTeks').innerHTML=annHTML(t,AN.marks,AN.sel,AN.on);
+ let n=0;$('annBil').textContent=AN.marks.length;
+ $('annList').innerHTML=AN.marks.length?AN.marks.map((m,i)=>`<li class="${AN.on===i?'on':''}" data-li="${i}"><span class="tag" style="background:${m.j==='merah'?'#ffd5da':m.j==='kuning'?'#fff1b3':'#d4f5df'};color:#1b2a59">${m.n?(++n)+'. ':''}${JN[m.j]}</span> <span class="lt">“${esc(t.slice(m.s,m.e).slice(0,60))}”</span>${m.n?`<div>${esc(m.n)}</div>`:''}<button class="sm" data-del="${i}">Padam</button></li>`).join(''):'<li class="note" style="list-style:none;margin-left:-22px">Belum ada tanda.</li>';
+ const p=$('annPilih');if(AN.sel){p.className='ada';p.textContent='Dipilih: “'+t.slice(AN.sel[0],AN.sel[1]).slice(0,80)+'”. Pilih jenis tanda.'}else{p.className='note';p.textContent='Sentuh satu perkataan, atau seret untuk memilih beberapa perkataan.'}}
+function annOffsets(range){const c=$('annTeks');if(!c.contains(range.startContainer)||!c.contains(range.endContainer))return null;const r=document.createRange();r.selectNodeContents(c);r.setEnd(range.startContainer,range.startOffset);const s=r.toString().length;r.setEnd(range.endContainer,range.endOffset);const e=r.toString().length;
+ let a=Math.min(s,e),b=Math.max(s,e);const t=AN.row.teks;while(a<b&&/\s/.test(t[a]))a++;while(b>a&&/\s/.test(t[b-1]))b--;return b>a?[a,b]:null}
+function annBuka(row){AN={row,marks:Array.isArray(row.anotasi)?row.anotasi.map(m=>Object.assign({},m)):[],sel:null,on:null};
+ $('annNama').textContent=row.nama;$('annInfo').textContent=[row.no_matrik?'AG: '+row.no_matrik:'',row.kelas,(row.jenis==='pra'?'Praujian':'Pascaujian')+' · '+qTitle(row.soalan_id),row.bil_perkataan+' patah perkataan'].filter(Boolean).join(' · ');
+ $('annM').value=row.markah_guru??'';$('annU').value=row.ulasan||'';$('annMsg').textContent='';$('annNota').value='';$('ann').hidden=false;document.body.style.overflow='hidden';annRender()}
+function annTutup(){$('ann').hidden=true;document.body.style.overflow=''}
+$('annTutup').onclick=annTutup;
+document.addEventListener('selectionchange',()=>{if($('ann').hidden)return;const s=getSelection();if(!s.rangeCount||s.isCollapsed)return;const o=annOffsets(s.getRangeAt(0));if(o){AN.sel=o;AN.on=null;const p=$('annPilih');p.className='ada';p.textContent='Dipilih: “'+AN.row.teks.slice(o[0],o[1]).slice(0,80)+'”. Pilih jenis tanda.'}});
+$('annTeks').addEventListener('click',e=>{const mk=e.target.closest('mark.an[data-i]');if(mk){AN.on=+mk.dataset.i;AN.sel=null;annRender();const li=$('annList').querySelector(`[data-li="${AN.on}"]`);if(li)li.scrollIntoView({block:'nearest'});return}
+ const s=getSelection();if(s.rangeCount&&!s.isCollapsed)return;
+ let r=null;if(document.caretRangeFromPoint)r=document.caretRangeFromPoint(e.clientX,e.clientY);else if(document.caretPositionFromPoint){const cp=document.caretPositionFromPoint(e.clientX,e.clientY);if(cp){r=document.createRange();r.setStart(cp.offsetNode,cp.offset)}}
+ if(!r)return;r.collapse(true);const c=$('annTeks');if(!c.contains(r.startContainer))return;const rr=document.createRange();rr.selectNodeContents(c);rr.setEnd(r.startContainer,r.startOffset);const pos=rr.toString().length;
+ const t=AN.row.teks,W=/[A-Za-zÀ-ž0-9'-]/;let a=pos,b=pos;while(a>0&&W.test(t[a-1]))a--;while(b<t.length&&W.test(t[b]))b++;if(b>a){AN.sel=[a,b];AN.on=null;annRender()}});
+document.querySelectorAll('.an-b').forEach(b=>b.addEventListener('click',()=>{if(!AN.sel){$('annPilih').className='msg bad';$('annPilih').textContent='Pilih perkataan dahulu dengan menyentuh atau menyeret pada karangan.';return}
+ const [s,e]=AN.sel;AN.marks=AN.marks.filter(m=>!(m.s<e&&s<m.e));AN.marks.push({s,e,j:b.dataset.j,n:$('annNota').value.trim()});AN.sel=null;$('annNota').value='';try{getSelection().removeAllRanges()}catch(x){}annRender()}));
+$('annBatal').onclick=()=>{AN.sel=null;AN.on=null;try{getSelection().removeAllRanges()}catch(x){}annRender()};
+$('annList').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){AN.marks.splice(+d.dataset.del,1);AN.on=null;annRender();return}const li=e.target.closest('[data-li]');if(li){AN.on=+li.dataset.li;annRender()}});
+$('annSimpan').onclick=async()=>{const v=$('annM').value,m=v===''?null:Math.max(0,Math.min(30,Math.round(+v))),u=$('annU').value.trim();$('annMsg').className='msg';$('annMsg').textContent='Menyimpan…';
+ const an=AN.marks.map(x=>({s:x.s,e:x.e,j:x.j,n:x.n||''}));
+ try{const {error}=await sbc.from('kpd_karangan').update({markah_guru:m,ulasan:u||null,anotasi:an,dinilai_oleh:G.user.id,dinilai_pada:new Date().toISOString()}).eq('id',AN.row.id);if(error)throw error;
+  Object.assign(AN.row,{markah_guru:m,ulasan:u||null,anotasi:an,dinilai_pada:new Date().toISOString()});$('annMsg').className='msg good';$('annMsg').textContent='Disimpan dan dihantar kepada pelajar.';renderGuru();setTimeout(annTutup,900)}
+ catch(err){$('annMsg').className='msg bad';$('annMsg').textContent=/anotasi|dinilai_pada|column/i.test(String(err.message))?'Pangkalan data belum dikemas kini. Sila jalankan semula fail karangan-pintar.sql di Supabase.':sbErr(err)}};
+$('gList').addEventListener('click',e=>{const b=e.target.closest('.gann');if(!b)return;const row=G.rows.find(x=>x.id===b.closest('.gitem').dataset.id);if(row)annBuka(row)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ann').hidden)annTutup()});
 
 renderR();upd();go('nota');
 }
